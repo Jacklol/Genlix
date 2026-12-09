@@ -72,6 +72,10 @@ const nextConfig: NextConfig = {
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
       {
+        source: "/assets/catalog/bird/indilight-2026-12-09/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      {
         source: "/assets/catalog/meat/primebeef/hero.webp",
         headers: [{ key: "Cache-Control", value: "public, max-age=600" }],
       },

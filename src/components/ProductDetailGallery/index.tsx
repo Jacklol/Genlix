@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useState, type CSSProperties } from "react";
 import { ProductPhotoPlaceholder } from "@/components/ProductPhotoPlaceholder";
+import { ProductImage } from "@/components/ProductImage";
 
 import styles from "./ProductDetailGallery.module.css";
 
@@ -27,10 +27,9 @@ export function ProductDetailGallery({ images, title }: ProductDetailGalleryProp
       onClick={() => setSelectedImage(image)}
       key={`${image}-${index}`}
     >
-      <Image
+      <ProductImage
         alt=""
         className={styles.thumbImage}
-        fill
         loading="lazy"
         sizes="(max-width: 920px) 22vw, 140px"
         src={image}
@@ -51,10 +50,9 @@ export function ProductDetailGallery({ images, title }: ProductDetailGalleryProp
 
       <div className={styles.mainPhoto}>
         {activeImage ? (
-          <Image
+          <ProductImage
             alt={`${title} — фото ${images.indexOf(activeImage) + 1}`}
             className={styles.mainImage}
-            fill
             priority={activeImage === images[0]}
             sizes="(max-width: 1100px) calc(100vw - 32px), 55vw"
             src={activeImage}
