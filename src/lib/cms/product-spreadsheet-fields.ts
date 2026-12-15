@@ -24,8 +24,8 @@ const choices = (items: Record<string, string>) => Object.entries(items).map(([v
 export const meatSpreadsheetChoices: Record<string, { value: string; label: string }[]> = {
   species: choices({ beef: "Говядина", lamb: "Баранина", pork: "Свинина", poultry: "Птица" }),
   channel: choices({ horeca: "HoReCa", retail: "Ритейл", both: "HoReCa и ритейл" }),
-  productType: choices({ steak: "Стейк", "large-cut": "Крупный отруб", "minced-meat": "Фарш", goulash: "Гуляш", fillet: "Филе", cutlets: "Котлеты" }),
-  packaging: choices({ "large-block": "Крупный блок", "fixed-weight-vacuum": "Вакуум, фиксированный вес", "tray-or-box": "Лоток / короб" }),
+  productType: choices({ steak: "Стейк", "large-cut": "Крупный отруб", "portion-cut": "Потребительский кусок", trim: "Котлетное мясо", offal: "Субпродукты", "minced-meat": "Фарш", goulash: "Гуляш", fillet: "Филе", cutlets: "Котлеты" }),
+  packaging: choices({ "large-block": "Крупный блок", "fixed-weight-vacuum": "Вакуум, фиксированный вес", "variable-weight-vacuum": "Вакуум, вес по маркировке", "tray-or-box": "Лоток / короб" }),
   country: choices(countryLabels),
   cooking: choices({ grill: "Гриль", fry: "Жарка", braise: "Тушение", bake: "Запекание", boil: "Варка" }),
 };

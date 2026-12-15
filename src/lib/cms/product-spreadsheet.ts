@@ -286,6 +286,7 @@ export function applyProductImport(content: CmsContent, plan: Pick<ProductImport
 export async function exportProductSpreadsheet(products?: CmsProductEntity[]) {
   const template = await readFile(templatePath);
   const workbook = await readProductSpreadsheetWorkbook(template);
+  const references = workbook.getWorksheet("Справочники")!;
   for (const category of PRODUCT_SHEET_CATEGORIES) {
     const sheet = workbook.getWorksheet(PRODUCT_SHEET_NAMES[category])!, fields = productSpreadsheetFields(category);
     // Keep the V1 column names compatible with files already downloaded.
@@ -293,6 +294,20 @@ export async function exportProductSpreadsheet(products?: CmsProductEntity[]) {
     const galleryColumn = fields.findIndex(field => field.key === "images") + 1;
     sheet.getRow(1).getCell(photoColumn).style = structuredClone(sheet.getRow(1).getCell(galleryColumn).style);
     sheet.getRow(2).getCell(photoColumn).value = `Необязательно. ${fields[photoColumn - 1].description}`;
+    if (category === "meat") {
+      for (const [field, referenceColumn] of [["productType", "D"], ["packaging", "E"]] as const) {
+        const choices = meatSpreadsheetChoices[field];
+        const column = fields.findIndex(({ key }) => key === field) + 1;
+        choices.forEach(({ label }, index) => {
+          references.getCell(`${referenceColumn}${index + 3}`).value = label;
+        });
+        const formula = `INDIRECT("'Справочники'!$${referenceColumn}$3:$${referenceColumn}$${choices.length + 2}")`;
+        for (let row = PRODUCT_DATA_START_ROW; row < PRODUCT_DATA_START_ROW + PRODUCT_IMPORT_MAX_ROWS; row++) {
+          const cell = sheet.getRow(row).getCell(column);
+          cell.dataValidation = { ...cell.dataValidation, type: "list", formulae: [formula] };
+        }
+      }
+    }
     const list = (products ?? []).filter(entity => entity.status === "published" && entity.published?.category === category).sort((a, b) => a.sortOrder - b.sortOrder);
     list.forEach((entity, index) => {
       const row = sheet.getRow(index + PRODUCT_DATA_START_ROW), values = productSpreadsheetValues(entity);

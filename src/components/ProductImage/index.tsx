@@ -1,6 +1,7 @@
 import Image, { getImageProps } from "next/image";
 
 import indilightMedia from "./indilight-media.json";
+import aleksandrovMedia from "./aleksandrov-media.json";
 
 type Props = {
   alt: string;
@@ -11,7 +12,10 @@ type Props = {
   loading?: "eager" | "lazy";
 };
 
-const preparedPhotos: Record<string, { src: string; width: number }[] | undefined> = indilightMedia;
+const preparedPhotos: Record<string, { src: string; width: number }[] | undefined> = {
+  ...indilightMedia,
+  ...aleksandrovMedia,
+};
 
 export function ProductImage(props: Props) {
   const { alt, className, loading, priority, sizes, src } = props;

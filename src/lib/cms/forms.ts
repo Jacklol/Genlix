@@ -32,6 +32,9 @@ const species = new Set<MeatSpecies>(["beef", "lamb", "pork", "poultry"]);
 const productTypes = new Set<MeatProductType>([
   "steak",
   "large-cut",
+  "portion-cut",
+  "trim",
+  "offal",
   "minced-meat",
   "goulash",
   "fillet",
@@ -40,6 +43,7 @@ const productTypes = new Set<MeatProductType>([
 const packagingTypes = new Set<MeatPackaging>([
   "large-block",
   "fixed-weight-vacuum",
+  "variable-weight-vacuum",
   "tray-or-box",
 ]);
 const cookingMethods = new Set<MeatCookingMethod>([

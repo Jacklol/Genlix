@@ -1,0 +1,506 @@
+{
+  "/assets/catalog/meat/aleksandrov-2026-12-15/ribay-select-704-608696c0efd6.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/ribay-select-320-c28507e9938b.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/ribay-select-480-e7e639701fd1.webp",
+      "width": 480
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/ribay-select-704-608696c0efd6.webp",
+      "width": 704
+    }
+  ],
+  "/assets/catalog/meat/aleksandrov-2026-12-15/striployn-select-679-722dcde53620.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/striployn-select-320-6b6d2eb5e6b1.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/striployn-select-480-b4ea0197d0cc.webp",
+      "width": 480
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/striployn-select-679-722dcde53620.webp",
+      "width": 679
+    }
+  ],
+  "/assets/catalog/meat/aleksandrov-2026-12-15/chak-roll-select-482-2d6cafa81014.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/chak-roll-select-320-57990f9ee9d9.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/chak-roll-select-480-482a24c2c84f.webp",
+      "width": 480
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/chak-roll-select-482-2d6cafa81014.webp",
+      "width": 482
+    }
+  ],
+  "/assets/catalog/meat/aleksandrov-2026-12-15/ribay-top-choice-696-bac798fe6798.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/ribay-top-choice-320-78279b1e21f8.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/ribay-top-choice-480-239bfb4254bc.webp",
+      "width": 480
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/ribay-top-choice-696-bac798fe6798.webp",
+      "width": 696
+    }
+  ],
+  "/assets/catalog/meat/aleksandrov-2026-12-15/striployn-top-choice-711-ff18a847ce7d.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/striployn-top-choice-320-c8d8c9e695c9.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/striployn-top-choice-480-bc72fa0fb5b3.webp",
+      "width": 480
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/striployn-top-choice-711-ff18a847ce7d.webp",
+      "width": 711
+    }
+  ],
+  "/assets/catalog/meat/aleksandrov-2026-12-15/chak-roll-top-choice-706-15c80e37159f.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/chak-roll-top-choice-320-fa4ef4f5d9b7.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/chak-roll-top-choice-480-8f93b55e7448.webp",
+      "width": 480
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/chak-roll-top-choice-706-15c80e37159f.webp",
+      "width": 706
+    }
+  ],
+  "/assets/catalog/meat/aleksandrov-2026-12-15/pikanya-choice-876-e8b4c92e5d05.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/pikanya-choice-320-b25e789fd416.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/pikanya-choice-480-4b25aa5e237c.webp",
+      "width": 480
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/pikanya-choice-720-0ca732af3e65.webp",
+      "width": 720
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/pikanya-choice-876-e8b4c92e5d05.webp",
+      "width": 876
+    }
+  ],
+  "/assets/catalog/meat/aleksandrov-2026-12-15/tray-tip-choice-550-3d880dc5b56d.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/tray-tip-choice-320-5eee1ec26cec.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/tray-tip-choice-480-399c5787d27a.webp",
+      "width": 480
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/tray-tip-choice-550-3d880dc5b56d.webp",
+      "width": 550
+    }
+  ],
+  "/assets/catalog/meat/aleksandrov-2026-12-15/flank-choice-635-64c67eda9229.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/flank-choice-320-f43f0a8430ec.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/flank-choice-480-bc8907bd6008.webp",
+      "width": 480
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/flank-choice-635-64c67eda9229.webp",
+      "width": 635
+    }
+  ],
+  "/assets/catalog/meat/aleksandrov-2026-12-15/bavet-choice-742-ee6102a4eed7.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/bavet-choice-320-0d1efc1026ee.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/bavet-choice-480-30b78f36f7bb.webp",
+      "width": 480
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/bavet-choice-720-8614ff2357b4.webp",
+      "width": 720
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/bavet-choice-742-ee6102a4eed7.webp",
+      "width": 742
+    }
+  ],
+  "/assets/catalog/meat/aleksandrov-2026-12-15/steyk-myasnika-445-9924c8dcd7e3.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/steyk-myasnika-320-a62fe7a1fd1f.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/steyk-myasnika-445-9924c8dcd7e3.webp",
+      "width": 445
+    }
+  ],
+  "/assets/catalog/meat/aleksandrov-2026-12-15/machete-choice-400-1c88b16aa82b.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/machete-choice-320-66bfbecdf7fb.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/machete-choice-400-1c88b16aa82b.webp",
+      "width": 400
+    }
+  ],
+  "/assets/catalog/meat/aleksandrov-2026-12-15/steyk-pauk-choice-742-4857fb791359.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/steyk-pauk-choice-320-4fa6f4f99b65.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/steyk-pauk-choice-480-2ed895e301a0.webp",
+      "width": 480
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/steyk-pauk-choice-720-92cc5dcc3fcb.webp",
+      "width": 720
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/steyk-pauk-choice-742-4857fb791359.webp",
+      "width": 742
+    }
+  ],
+  "/assets/catalog/meat/aleksandrov-2026-12-15/brisket-choice-960-a0757e2a5f1b.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/brisket-choice-320-c25495712022.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/brisket-choice-480-6b24e1547ada.webp",
+      "width": 480
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/brisket-choice-720-f2e158cdf973.webp",
+      "width": 720
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/brisket-choice-960-a0757e2a5f1b.webp",
+      "width": 960
+    }
+  ],
+  "/assets/catalog/meat/aleksandrov-2026-12-15/oguzok-632-bf237e89c7fa.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/oguzok-320-d916fc937c0b.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/oguzok-480-725708c984cd.webp",
+      "width": 480
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/oguzok-632-bf237e89c7fa.webp",
+      "width": 632
+    }
+  ],
+  "/assets/catalog/meat/aleksandrov-2026-12-15/okovalok-632-5e155b28baba.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/okovalok-320-e16ef5fb7e28.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/okovalok-480-351e9544c7b8.webp",
+      "width": 480
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/okovalok-632-5e155b28baba.webp",
+      "width": 632
+    }
+  ],
+  "/assets/catalog/meat/aleksandrov-2026-12-15/kostrec-632-a426c2aaa5a9.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/kostrec-320-e559a542779d.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/kostrec-480-ef5a23a2b6b7.webp",
+      "width": 480
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/kostrec-632-a426c2aaa5a9.webp",
+      "width": 632
+    }
+  ],
+  "/assets/catalog/meat/aleksandrov-2026-12-15/podbederok-632-9119720975d2.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/podbederok-320-57bc18ce195b.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/podbederok-480-c38a8a361ccd.webp",
+      "width": 480
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/podbederok-632-9119720975d2.webp",
+      "width": 632
+    }
+  ],
+  "/assets/catalog/meat/aleksandrov-2026-12-15/polusuhozhilnaya-myshca-bedra-632-400cb77906fa.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/polusuhozhilnaya-myshca-bedra-320-666f805942d8.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/polusuhozhilnaya-myshca-bedra-480-c42b20df8953.webp",
+      "width": 480
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/polusuhozhilnaya-myshca-bedra-632-400cb77906fa.webp",
+      "width": 632
+    }
+  ],
+  "/assets/catalog/meat/aleksandrov-2026-12-15/perednyaya-golyashka-632-a3eed265fa20.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/perednyaya-golyashka-320-a01fec5e3fe0.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/perednyaya-golyashka-480-257b90ded9ab.webp",
+      "width": 480
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/perednyaya-golyashka-632-a3eed265fa20.webp",
+      "width": 632
+    }
+  ],
+  "/assets/catalog/meat/aleksandrov-2026-12-15/zadnyaya-golyashka-596-060c8794e00c.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/zadnyaya-golyashka-320-2a17d1c179b6.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/zadnyaya-golyashka-480-cfb6c54d39cf.webp",
+      "width": 480
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/zadnyaya-golyashka-596-060c8794e00c.webp",
+      "width": 596
+    }
+  ],
+  "/assets/catalog/meat/aleksandrov-2026-12-15/sheya-632-b697439d79f1.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/sheya-320-fb34a993d248.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/sheya-480-d75d957227f9.webp",
+      "width": 480
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/sheya-632-b697439d79f1.webp",
+      "width": 632
+    }
+  ],
+  "/assets/catalog/meat/aleksandrov-2026-12-15/lopatka-582-7833cf3bd9d2.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/lopatka-320-53a18f528dc2.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/lopatka-480-3d8619c679d3.webp",
+      "width": 480
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/lopatka-582-7833cf3bd9d2.webp",
+      "width": 582
+    }
+  ],
+  "/assets/catalog/meat/aleksandrov-2026-12-15/grudnoy-otrub-638-bbe4c177c400.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/grudnoy-otrub-320-a512a5489500.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/grudnoy-otrub-480-75e3f3089db1.webp",
+      "width": 480
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/grudnoy-otrub-638-bbe4c177c400.webp",
+      "width": 638
+    }
+  ],
+  "/assets/catalog/meat/aleksandrov-2026-12-15/kotletnoe-myaso-572-493c599afe30.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/kotletnoe-myaso-320-311642e12811.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/kotletnoe-myaso-480-0319c6809261.webp",
+      "width": 480
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/kotletnoe-myaso-572-493c599afe30.webp",
+      "width": 572
+    }
+  ],
+  "/assets/catalog/meat/aleksandrov-2026-12-15/steyk-klod-600-b06fb2538f46.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/steyk-klod-320-c9dafcb2a356.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/steyk-klod-480-77ae32a05cb9.webp",
+      "width": 480
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/steyk-klod-600-b06fb2538f46.webp",
+      "width": 600
+    }
+  ],
+  "/assets/catalog/meat/aleksandrov-2026-12-15/steyk-top-bleyd-521-2d1662e26339.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/steyk-top-bleyd-320-f78c53b4a419.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/steyk-top-bleyd-480-cf20a2ab7853.webp",
+      "width": 480
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/steyk-top-bleyd-521-2d1662e26339.webp",
+      "width": 521
+    }
+  ],
+  "/assets/catalog/meat/aleksandrov-2026-12-15/steyk-chak-tender-578-4d5743a303cb.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/steyk-chak-tender-320-e39fafbbd444.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/steyk-chak-tender-480-ef3b44b3a3c6.webp",
+      "width": 480
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/steyk-chak-tender-578-4d5743a303cb.webp",
+      "width": 578
+    }
+  ],
+  "/assets/catalog/meat/aleksandrov-2026-12-15/sheya-potrebitelskiy-kusok-532-974f96291488.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/sheya-potrebitelskiy-kusok-320-97642d1f90f0.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/sheya-potrebitelskiy-kusok-480-6a91fa7163d6.webp",
+      "width": 480
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/sheya-potrebitelskiy-kusok-532-974f96291488.webp",
+      "width": 532
+    }
+  ],
+  "/assets/catalog/meat/aleksandrov-2026-12-15/lopatka-potrebitelskiy-kusok-547-6ab20fc61807.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/lopatka-potrebitelskiy-kusok-320-8b7ce511d189.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/lopatka-potrebitelskiy-kusok-480-ceb445a68057.webp",
+      "width": 480
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/lopatka-potrebitelskiy-kusok-547-6ab20fc61807.webp",
+      "width": 547
+    }
+  ],
+  "/assets/catalog/meat/aleksandrov-2026-12-15/myakot-bedra-potrebitelskiy-kusok-564-af3a9c497128.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/myakot-bedra-potrebitelskiy-kusok-320-be726d7575f1.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/myakot-bedra-potrebitelskiy-kusok-480-0abc6feedd43.webp",
+      "width": 480
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/myakot-bedra-potrebitelskiy-kusok-564-af3a9c497128.webp",
+      "width": 564
+    }
+  ],
+  "/assets/catalog/meat/aleksandrov-2026-12-15/golyashka-potrebitelskiy-kusok-586-ec4dcd90da4e.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/golyashka-potrebitelskiy-kusok-320-b984cbe541c5.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/golyashka-potrebitelskiy-kusok-480-4a9b2505c1dd.webp",
+      "width": 480
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/golyashka-potrebitelskiy-kusok-586-ec4dcd90da4e.webp",
+      "width": 586
+    }
+  ],
+  "/assets/catalog/meat/aleksandrov-2026-12-15/yazyk-495-6eb9c93a5897.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/yazyk-320-854b85337acf.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/yazyk-480-9becbcfee68f.webp",
+      "width": 480
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/yazyk-495-6eb9c93a5897.webp",
+      "width": 495
+    }
+  ],
+  "/assets/catalog/meat/aleksandrov-2026-12-15/pechen-658-f227d36bdade.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/pechen-320-b1345cdad1ef.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/pechen-480-96bd7fc9a19c.webp",
+      "width": 480
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/pechen-658-f227d36bdade.webp",
+      "width": 658
+    }
+  ],
+  "/assets/catalog/meat/aleksandrov-2026-12-15/serdce-408-ab40c7dbe2e1.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/serdce-320-5165352f0e6e.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/serdce-408-ab40c7dbe2e1.webp",
+      "width": 408
+    }
+  ],
+  "/assets/catalog/meat/aleksandrov-2026-12-15/shchechki-390-b13728ee61a1.webp": [
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/shchechki-320-7927abec0c6c.webp",
+      "width": 320
+    },
+    {
+      "src": "/assets/catalog/meat/aleksandrov-2026-12-15/shchechki-390-b13728ee61a1.webp",
+      "width": 390
+    }
+  ]
+}

@@ -17,6 +17,9 @@ const channelLabels: Record<MeatSalesChannel, string> = {
 const productTypeLabels: Record<MeatProductType, string> = {
   steak: "Стейк",
   "large-cut": "Крупный отруб",
+  "portion-cut": "Потребительский кусок",
+  trim: "Котлетное мясо",
+  offal: "Субпродукты",
   "minced-meat": "Фарш",
   goulash: "Гуляш",
   fillet: "Филе",
@@ -26,6 +29,7 @@ const productTypeLabels: Record<MeatProductType, string> = {
 const packagingLabels: Record<MeatPackaging, string> = {
   "large-block": "Крупный блок, вес по маркировке",
   "fixed-weight-vacuum": "Порционный вакуум, фиксированный вес",
+  "variable-weight-vacuum": "Вакуум, вес по маркировке",
   "tray-or-box": "Лоток или короб, вес по маркировке",
 };
 

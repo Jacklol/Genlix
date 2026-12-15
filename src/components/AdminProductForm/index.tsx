@@ -164,6 +164,9 @@ export function AdminProductForm({
                 <select defaultValue={meat?.productType ?? "steak"} name="productType">
                   <option value="steak">Стейк</option>
                   <option value="large-cut">Крупный отруб</option>
+                  <option value="portion-cut">Потребительский кусок</option>
+                  <option value="trim">Котлетное мясо</option>
+                  <option value="offal">Субпродукты</option>
                   <option value="minced-meat">Фарш</option>
                   <option value="goulash">Гуляш</option>
                   <option value="fillet">Филе</option>
@@ -175,6 +178,7 @@ export function AdminProductForm({
                 <select defaultValue={meat?.packaging ?? "fixed-weight-vacuum"} name="packaging">
                   <option value="large-block">Крупный блок</option>
                   <option value="fixed-weight-vacuum">Вакуум, фиксированный вес</option>
+                  <option value="variable-weight-vacuum">Вакуум, вес по маркировке</option>
                   <option value="tray-or-box">Лоток / короб</option>
                 </select>
               </label>

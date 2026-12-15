@@ -46,6 +46,9 @@ export const meatFilterOptions = {
   productTypes: [
     { value: "steak", label: "Стейки" },
     { value: "large-cut", label: "Крупные отрубы" },
+    { value: "portion-cut", label: "Потребительские куски" },
+    { value: "trim", label: "Котлетное мясо" },
+    { value: "offal", label: "Субпродукты" },
     { value: "minced-meat", label: "Фарш" },
     { value: "goulash", label: "Гуляш" },
     { value: "fillet", label: "Филе" },
@@ -54,6 +57,7 @@ export const meatFilterOptions = {
   packaging: [
     { value: "large-block", label: "Крупный блок" },
     { value: "fixed-weight-vacuum", label: "Вакуум, фиксированный вес" },
+    { value: "variable-weight-vacuum", label: "Вакуум, вес по маркировке" },
     { value: "tray-or-box", label: "Лоток / короб" },
   ] satisfies MeatFilterOption<MeatPackaging>[],
   cooking: [

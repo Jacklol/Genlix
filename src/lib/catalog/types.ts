@@ -17,12 +17,15 @@ export type MeatCountry = string;
 export type MeatProductType =
   | "steak"
   | "large-cut"
+  | "portion-cut"
+  | "trim"
+  | "offal"
   | "minced-meat"
   | "goulash"
   | "fillet"
   | "cutlets";
 
-export type MeatPackaging = "large-block" | "fixed-weight-vacuum" | "tray-or-box";
+export type MeatPackaging = "large-block" | "fixed-weight-vacuum" | "variable-weight-vacuum" | "tray-or-box";
 
 export type MeatCookingMethod = "grill" | "fry" | "braise" | "bake" | "boil";
 

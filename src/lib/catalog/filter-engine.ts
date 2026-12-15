@@ -27,7 +27,7 @@ export function productFilterValues(category: FilteredCategory, brand: string, s
   if (meat) {
     values.country = normalizeCountry(meat.country);
     values.channel = meat.channel;
-    values.packaging ??= ({ "fixed-weight-vacuum": "Вакуум", "tray-or-box": "Лоток / короб", "large-block": "Крупный блок" })[meat.packaging];
+    values.packaging ??= ({ "fixed-weight-vacuum": "Вакуум", "variable-weight-vacuum": "Вакуум", "tray-or-box": "Лоток / короб", "large-block": "Крупный блок" })[meat.packaging];
   }
   return values;
 }

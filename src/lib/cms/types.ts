@@ -81,12 +81,15 @@ const meatSpecies = ["beef", "lamb", "pork", "poultry"] as const;
 const meatProductTypes = [
   "steak",
   "large-cut",
+  "portion-cut",
+  "trim",
+  "offal",
   "minced-meat",
   "goulash",
   "fillet",
   "cutlets",
 ] as const;
-const meatPackaging = ["large-block", "fixed-weight-vacuum", "tray-or-box"] as const;
+const meatPackaging = ["large-block", "fixed-weight-vacuum", "variable-weight-vacuum", "tray-or-box"] as const;
 const meatCookingMethods = ["grill", "fry", "braise", "bake", "boil"] as const;
 
 function validationError(path: string, message: string): never {
