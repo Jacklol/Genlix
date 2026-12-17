@@ -121,10 +121,16 @@ async function readRows(buffer: Buffer) {
   const allowed = new Set(["Инструкция", "Примеры", "Справочники", ...Object.values(PRODUCT_SHEET_NAMES)]);
   if (workbook.worksheets.some(sheet => !allowed.has(sheet.name))) throw new ProductSpreadsheetError("Не меняйте названия листов и не добавляйте новые. Используйте наш шаблон.");
   const issues: ProductImportIssue[] = [], rows: ImportRow[] = [];
+  const includedCategories = new Set<CmsProductPayload["category"]>();
   for (const category of PRODUCT_SHEET_CATEGORIES) {
     const name = PRODUCT_SHEET_NAMES[category], fields = productSpreadsheetFields(category);
     const sheet = workbook.getWorksheet(name);
-    if (!sheet) { issues.push(issue(name, 1, 0, fields[0], `Отсутствует лист «${name}».`)); continue; }
+    if (!sheet) {
+      // Templates downloaded before snacks were introduced have only four sheets.
+      if (category !== "snacks") issues.push(issue(name, 1, 0, fields[0], `Отсутствует лист «${name}».`));
+      continue;
+    }
+    includedCategories.add(category);
     let headersValid = true;
     fields.forEach((field, index) => {
       if (sheet.getRow(1).getCell(index + 1).value !== field.label) { headersValid = false; issues.push(issue(name, 1, index, field, `Заголовок должен быть «${field.label}».`)); }
@@ -144,7 +150,7 @@ async function readRows(buffer: Buffer) {
   }
   if (rows.length > PRODUCT_IMPORT_MAX_ROWS) throw new ProductSpreadsheetError("Допускается не более 2000 товаров в одном файле.");
   if (!rows.length && !issues.length) throw new ProductSpreadsheetError("В файле нет товаров. Заполняйте листы категорий начиная с третьей строки. Лист «Примеры» не импортируется.");
-  return { rows, issues };
+  return { rows, issues, includedCategories };
 }
 
 export function productSpreadsheetValues(entity: CmsProductEntity, payload = entity.published ?? entity.draft): Record<string, string | number> {
@@ -182,7 +188,7 @@ function comparableRow(row: Record<string, string | number>, fields: ProductSpre
 }
 
 export async function planProductImport(buffer: Buffer, content: CmsContent, revision: number, mode: ProductImportMode): Promise<ProductImportPlan> {
-  const { rows, issues } = await readRows(buffer);
+  const { rows, issues, includedCategories } = await readRows(buffer);
   const existing = new Map(content.products.map(entity => [entity.id, entity]));
   const seen = new Set<string>(), planned: PlannedRow[] = [];
   const changes: ProductImportPreview["changes"] = [];
@@ -231,7 +237,10 @@ export async function planProductImport(buffer: Buffer, content: CmsContent, rev
       issues.push(issue(row.sheet, row.row, Math.max(index, 0), fields[Math.max(index, 0)], message));
     }
   }
-  const archiveIds = mode === "full" ? content.products.filter(entity => entity.status !== "archived" && !seen.has(entity.id)).map(entity => entity.id) : [];
+  const archiveIds = mode === "full" ? content.products.filter(entity => {
+    const category = (entity.published ?? entity.draft)?.category;
+    return entity.status !== "archived" && !seen.has(entity.id) && category && includedCategories.has(category);
+  }).map(entity => entity.id) : [];
   const rowIds = new Set(planned.map(row => row.id).filter(Boolean));
   const orders = new Map(content.products.filter(entity => !rowIds.has(entity.id)).map(entity => [entity.sortOrder, entity.published?.catalog.title ?? entity.draft?.catalog.title ?? entity.id]));
   let nextOrder = content.products.reduce((max, entity) => Math.max(max, entity.sortOrder), -1) + 1;
@@ -283,10 +292,43 @@ export function applyProductImport(content: CmsContent, plan: Pick<ProductImport
   content.schemaVersion = CMS_SCHEMA_VERSION;
 }
 
+function addSnacksWorksheet(workbook: ExcelJS.Workbook, references: ExcelJS.Worksheet) {
+  const sample = workbook.getWorksheet(PRODUCT_SHEET_NAMES.bird)!;
+  const sampleFields = productSpreadsheetFields("bird");
+  const sheet = workbook.addWorksheet(PRODUCT_SHEET_NAMES.snacks, { views: structuredClone(sample.views) });
+  let referenceColumn = references.columnCount + 1;
+  for (const [index, field] of productSpreadsheetFields("snacks").entries()) {
+    const column = index + 1;
+    const matchingColumn = sampleFields.findIndex(candidate => candidate.key === field.key) + 1;
+    const styleColumn = matchingColumn || sampleFields.findIndex(candidate => candidate.key === "birdSpecies") + 1;
+    sheet.getColumn(column).width = field.width ?? 26;
+    if (field.key === "snackGtin") sheet.getColumn(column).numFmt = "@";
+    sheet.getRow(1).getCell(column).style = structuredClone(sample.getRow(1).getCell(styleColumn).style);
+    sheet.getRow(1).getCell(column).value = field.label;
+    sheet.getRow(2).getCell(column).style = structuredClone(sample.getRow(2).getCell(styleColumn).style);
+    sheet.getRow(2).getCell(column).value = field.description;
+    if (!field.choices?.length) continue;
+
+    const letter = spreadsheetColumn(referenceColumn - 1);
+    references.getCell(2, referenceColumn).value = field.label;
+    field.choices.forEach(({ label }, choiceIndex) => {
+      references.getCell(choiceIndex + 3, referenceColumn).value = label;
+    });
+    const formula = `INDIRECT("'Справочники'!$${letter}$3:$${letter}$${field.choices.length + 2}")`;
+    for (let row = PRODUCT_DATA_START_ROW; row < PRODUCT_DATA_START_ROW + PRODUCT_IMPORT_MAX_ROWS; row++) {
+      sheet.getRow(row).getCell(column).dataValidation = { type: "list", allowBlank: true, formulae: [formula] };
+    }
+    referenceColumn++;
+  }
+  sheet.getRow(1).height = sample.getRow(1).height;
+  sheet.getRow(2).height = sample.getRow(2).height;
+}
+
 export async function exportProductSpreadsheet(products?: CmsProductEntity[]) {
   const template = await readFile(templatePath);
   const workbook = await readProductSpreadsheetWorkbook(template);
   const references = workbook.getWorksheet("Справочники")!;
+  addSnacksWorksheet(workbook, references);
   for (const category of PRODUCT_SHEET_CATEGORIES) {
     const sheet = workbook.getWorksheet(PRODUCT_SHEET_NAMES[category])!, fields = productSpreadsheetFields(category);
     // Keep the V1 column names compatible with files already downloaded.

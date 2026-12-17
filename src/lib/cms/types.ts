@@ -1,4 +1,5 @@
 import type { CatalogProduct, ProductDetailData } from "@/lib/catalog/types";
+import { catalogCategories, type CatalogCategory } from "@/lib/catalog/category-fields";
 import type { NewsCategory } from "@/lib/news";
 import type { TextContentBlock } from "@/lib/text-content";
 import { normalizeRichDocument } from "@/lib/rich-text";
@@ -16,7 +17,7 @@ const MAX_GENERIC_STRING_LENGTH = 100_000;
 const MAX_GENERIC_LIST_LENGTH = 200;
 
 export type CmsEntityStatus = "published" | "draft" | "archived";
-export type CmsProductCategory = "meat" | "beer" | "bird" | "water";
+export type CmsProductCategory = CatalogCategory;
 export type CmsIsoDateTime = string;
 
 export type CmsEntity<TPayload> = {
@@ -73,7 +74,6 @@ export class CmsContentValidationError extends TypeError {
 type UnknownRecord = Record<string, unknown>;
 
 const entityStatuses = ["published", "draft", "archived"] as const;
-const productCategories = ["meat", "beer", "bird", "water"] as const;
 const newsCategories = ["cases", "supplies", "cooking", "farms"] as const;
 const productBadges = ["хит", "new", "витрина", "ферма"] as const;
 const meatChannels = ["horeca", "retail", "both"] as const;
@@ -88,8 +88,10 @@ const meatProductTypes = [
   "goulash",
   "fillet",
   "cutlets",
+  "kebab",
+  "sausage",
 ] as const;
-const meatPackaging = ["large-block", "fixed-weight-vacuum", "variable-weight-vacuum", "tray-or-box"] as const;
+const meatPackaging = ["large-block", "fixed-weight-vacuum", "variable-weight-vacuum", "tray-or-box", "bag"] as const;
 const meatCookingMethods = ["grill", "fry", "braise", "bake", "boil"] as const;
 
 function validationError(path: string, message: string): never {
@@ -455,7 +457,7 @@ function normalizeProductPayload(value: unknown, path: string): CmsProductPayloa
   }
 
   return {
-    category: normalizeEnum(record.category, productCategories, `${path}.category`),
+    category: normalizeEnum(record.category, catalogCategories, `${path}.category`),
     catalog,
     detail,
   };

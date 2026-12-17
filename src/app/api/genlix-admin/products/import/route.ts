@@ -53,7 +53,7 @@ export async function POST(request: Request) {
     );
     try {
       invalidatePublicCmsCache();
-      for (const route of ["/", "/catalog/meat", "/catalog/meat/beef", "/catalog/meat/lamb", "/catalog/bird", "/catalog/beer", "/catalog/water", "/genlix-admin/products"]) revalidatePath(route);
+      for (const route of ["/", "/catalog/meat", "/catalog/meat/beef", "/catalog/meat/lamb", "/catalog/bird", "/catalog/beer", "/catalog/water", "/catalog/snacks", "/genlix-admin/products"]) revalidatePath(route);
       revalidatePath("/catalog/meat/[species]", "page");
       // Invalidate newly created product URLs as well as changed and archived ones.
       revalidatePath("/catalog/product/[slug]", "page");

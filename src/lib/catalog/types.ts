@@ -23,9 +23,11 @@ export type MeatProductType =
   | "minced-meat"
   | "goulash"
   | "fillet"
-  | "cutlets";
+  | "cutlets"
+  | "kebab"
+  | "sausage";
 
-export type MeatPackaging = "large-block" | "fixed-weight-vacuum" | "variable-weight-vacuum" | "tray-or-box";
+export type MeatPackaging = "large-block" | "fixed-weight-vacuum" | "variable-weight-vacuum" | "tray-or-box" | "bag";
 
 export type MeatCookingMethod = "grill" | "fry" | "braise" | "bake" | "boil";
 

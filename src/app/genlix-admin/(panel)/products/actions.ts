@@ -50,6 +50,7 @@ function revalidateProductPaths(slug: string) {
   revalidatePath("/catalog/beer");
   revalidatePath("/catalog/bird");
   revalidatePath("/catalog/water");
+  revalidatePath("/catalog/snacks");
   revalidatePath(`/catalog/product/${slug}`);
 }
 

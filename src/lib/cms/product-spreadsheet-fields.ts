@@ -1,4 +1,4 @@
-import { categoryFields, categoryLabels, countryLabels } from "@/lib/catalog/category-fields";
+import { catalogCategories, categoryFields, categoryLabels, countryLabels } from "@/lib/catalog/category-fields";
 import { meatCharacteristicFields } from "@/lib/catalog/meat-characteristics";
 import type { CmsProductCategory } from "./types";
 
@@ -6,7 +6,7 @@ export const PRODUCT_SHEET_VERSION = "GENLIX_PRODUCTS_V1";
 export const PRODUCT_IMPORT_MAX_BYTES = 3 * 1024 * 1024;
 export const PRODUCT_IMPORT_MAX_ROWS = 2_000;
 export const PRODUCT_DATA_START_ROW = 3;
-export const PRODUCT_SHEET_CATEGORIES: CmsProductCategory[] = ["meat", "bird", "beer", "water"];
+export const PRODUCT_SHEET_CATEGORIES = catalogCategories;
 export const PRODUCT_SHEET_NAMES = categoryLabels;
 
 export type ProductImportMode = "replace" | "full";
@@ -24,8 +24,8 @@ const choices = (items: Record<string, string>) => Object.entries(items).map(([v
 export const meatSpreadsheetChoices: Record<string, { value: string; label: string }[]> = {
   species: choices({ beef: "Говядина", lamb: "Баранина", pork: "Свинина", poultry: "Птица" }),
   channel: choices({ horeca: "HoReCa", retail: "Ритейл", both: "HoReCa и ритейл" }),
-  productType: choices({ steak: "Стейк", "large-cut": "Крупный отруб", "portion-cut": "Потребительский кусок", trim: "Котлетное мясо", offal: "Субпродукты", "minced-meat": "Фарш", goulash: "Гуляш", fillet: "Филе", cutlets: "Котлеты" }),
-  packaging: choices({ "large-block": "Крупный блок", "fixed-weight-vacuum": "Вакуум, фиксированный вес", "variable-weight-vacuum": "Вакуум, вес по маркировке", "tray-or-box": "Лоток / короб" }),
+  productType: choices({ steak: "Стейк", "large-cut": "Крупный отруб", "portion-cut": "Потребительский кусок", trim: "Котлетное мясо", offal: "Субпродукты", "minced-meat": "Фарш", goulash: "Гуляш", fillet: "Филе", cutlets: "Котлеты", kebab: "Кебаб", sausage: "Колбаса" }),
+  packaging: choices({ "large-block": "Крупный блок", "fixed-weight-vacuum": "Вакуум, фиксированный вес", "variable-weight-vacuum": "Вакуум, вес по маркировке", "tray-or-box": "Лоток / короб", bag: "Пакет" }),
   country: choices(countryLabels),
   cooking: choices({ grill: "Гриль", fry: "Жарка", braise: "Тушение", bake: "Запекание", boil: "Варка" }),
 };

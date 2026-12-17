@@ -80,6 +80,14 @@ const nextConfig: NextConfig = {
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
       {
+        source: "/assets/catalog/meat/primebeef-retail-2026-12-17/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      {
+        source: "/assets/catalog/snacks/sibbalt-2026-12-17/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      {
         source: "/assets/catalog/meat/primebeef/hero.webp",
         headers: [{ key: "Cache-Control", value: "public, max-age=600" }],
       },

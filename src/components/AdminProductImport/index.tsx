@@ -47,7 +47,7 @@ export function AdminProductImport({ writable }: { writable: boolean }) {
   return <>
     <section className={admin.panel}>
       <h2>1. Подготовьте файл</h2>
-      <p>Один файл содержит отдельные листы для мяса, птицы, пива и воды, инструкцию и примеры из каталога. Заполняйте товары с третьей строки. Названия листов и колонок сохраняйте.</p>
+      <p>В файле есть листы для мяса, птицы, пива, воды и снеков, а также инструкция и примеры. Заполняйте товары с третьей строки. Сохраняйте названия листов и колонок.</p>
       <div className={admin.inlineActions}>
         <a className={admin.primaryLink} href="/api/genlix-admin/products/excel?type=template">Скачать шаблон .xlsx</a>
         <a className={admin.primaryLink} href="/api/genlix-admin/products/excel?type=catalog">Выгрузить текущий каталог</a>
@@ -76,7 +76,7 @@ export function AdminProductImport({ writable }: { writable: boolean }) {
           </label>
           <label className={styles.mode}>
             <input type="radio" name="importMode" value="full" checked={mode === "full"} onChange={() => { setMode("full"); resetPreview(); }} />
-            <span><strong>Полное обновление каталога</strong><small>Файл задаёт весь каталог во всех четырёх категориях. Товары, которых нет в файле, перемещаются в архив.</small></span>
+            <span><strong>Полное обновление каталога</strong><small>В архив уйдут товары из разделов файла, которые отсутствуют на соответствующих листах.</small></span>
           </label>
         </div>
         <button type="button" className={styles.primaryButton} disabled={!file} onClick={() => upload("preview")}>{busy === "preview" ? "Проверяем файл…" : "Проверить файл"}</button>
@@ -98,7 +98,7 @@ export function AdminProductImport({ writable }: { writable: boolean }) {
           {([ ["create", "Новые"], ["update", "Замена"], ["publish", "Публикация"], ["unchanged", "Без изменений"], ["archive", "В архив"] ] as const).map(([key, label]) => <div key={key}><strong>{preview.counts[key]}</strong><span>{label}</span></div>)}
         </div>
         {preview.draftCount ? <p className={admin.helpText}>У {preview.draftCount} изменяемых товаров есть черновики. При импорте их заменят данные из файла.</p> : null}
-        {preview.mode === "full" ? <p className={styles.fullNotice}>Полное обновление затронет все четыре категории. В архив перейдут {preview.counts.archive} товаров, отсутствующих в файле.</p> : null}
+        {preview.mode === "full" ? <p className={styles.fullNotice}>В архив перейдут {preview.counts.archive} товаров, отсутствующих в разделах файла.</p> : null}
         <div className={`${admin.tableWrap} ${styles.changeTable}`}><table className={admin.table}>
           <thead><tr><th>Действие</th><th>Товар</th><th>Категория</th><th>Строка файла</th></tr></thead>
           <tbody>{preview.changes.map((change, index) => <tr key={index}><td>{changeLabels[change.kind]}</td><td>{change.title}</td><td>{change.category}</td><td>{change.sheet ? `${change.sheet}, ${change.row}` : "—"}</td></tr>)}</tbody>

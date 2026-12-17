@@ -1,6 +1,6 @@
 import type { ProductBadge } from "@/components/ProductCard";
 import { meatCharacteristicFields } from "@/lib/catalog/meat-characteristics";
-import { allCategoryFields, categoryFields } from "@/lib/catalog/category-fields";
+import { allCategoryFields, catalogCategories, categoryFields, categoryLabels } from "@/lib/catalog/category-fields";
 import { MAX_PRODUCT_VIDEOS, normalizeProductVideoUrl } from "@/lib/catalog/product-videos";
 import type {
   CatalogProduct,
@@ -25,7 +25,7 @@ import type {
 } from "./types";
 import { normalizeCmsImageUrl, normalizeCmsLink } from "./types";
 
-const productCategories = new Set<CmsProductCategory>(["meat", "beer", "bird", "water"]);
+const productCategories = new Set<CmsProductCategory>(catalogCategories);
 const badges = new Set<ProductBadge>(["хит", "new", "витрина", "ферма"]);
 const channels = new Set<MeatSalesChannel>(["horeca", "retail", "both"]);
 const species = new Set<MeatSpecies>(["beef", "lamb", "pork", "poultry"]);
@@ -39,12 +39,15 @@ const productTypes = new Set<MeatProductType>([
   "goulash",
   "fillet",
   "cutlets",
+  "kebab",
+  "sausage",
 ]);
 const packagingTypes = new Set<MeatPackaging>([
   "large-block",
   "fixed-weight-vacuum",
   "variable-weight-vacuum",
   "tray-or-box",
+  "bag",
 ]);
 const cookingMethods = new Set<MeatCookingMethod>([
   "grill",
@@ -261,17 +264,10 @@ function mergeMeatCharacteristics(
 }
 
 function defaultBreadcrumbs(category: CmsProductCategory, title: string) {
-  const categoryConfig = {
-    beer: { href: "/catalog/beer", label: "Пиво" },
-    bird: { href: "/catalog/bird", label: "Птица" },
-    meat: { href: "/catalog/meat", label: "Мясо" },
-    water: { href: "/catalog/water", label: "Вода" },
-  }[category];
-
   return [
     { label: "Главная", href: "/" },
     { label: "Каталог", href: "/#catalog" },
-    categoryConfig,
+    { href: `/catalog/${category}`, label: categoryLabels[category] },
     { label: title },
   ];
 }

@@ -24,6 +24,8 @@ const productTypeLabels: Record<MeatProductType, string> = {
   goulash: "Гуляш",
   fillet: "Филе",
   cutlets: "Котлеты",
+  kebab: "Кебаб",
+  sausage: "Колбаса",
 };
 
 const packagingLabels: Record<MeatPackaging, string> = {
@@ -31,6 +33,7 @@ const packagingLabels: Record<MeatPackaging, string> = {
   "fixed-weight-vacuum": "Порционный вакуум, фиксированный вес",
   "variable-weight-vacuum": "Вакуум, вес по маркировке",
   "tray-or-box": "Лоток или короб, вес по маркировке",
+  bag: "Пакет",
 };
 
 const cookingLabels: Record<MeatCookingMethod, string> = {

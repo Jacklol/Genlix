@@ -1,9 +1,10 @@
 import type { ProductSpec } from "./types";
 
-export type CatalogCategory = "meat" | "bird" | "beer" | "water";
+export const catalogCategories = ["meat", "bird", "beer", "water", "snacks"] as const;
+export type CatalogCategory = typeof catalogCategories[number];
 export type FilteredCategory = Exclude<CatalogCategory, "meat">;
 export const categoryLabels: Record<CatalogCategory, string> = {
-  meat: "Мясо", bird: "Птица", beer: "Пиво", water: "Вода",
+  meat: "Мясо", bird: "Птица", beer: "Пиво", water: "Вода", snacks: "Снеки",
 };
 
 export type CategoryField = {
@@ -57,6 +58,15 @@ export const categoryFields: Record<FilteredCategory, CategoryField[]> = {
     volume,
     { name: "waterMineralization", label: "Минерализация, г/л", placeholder: "0,2–0,5" },
     { ...units, label: "Бутылок в упаковке, шт." }, article,
+  ],
+  snacks: [
+    { name: "snackType", label: "Вид снека", filter: "snackType", primary: true, options: ["Гренки", "Сухарики", "Другие снеки"] },
+    { name: "snackFlavor", label: "Вкус" },
+    { name: "snackWeight", label: "Вес нетто, г", numeric: "integer", card: true },
+    { name: "snackBoxUnits", label: "Штук в коробе", numeric: "integer" },
+    { name: "snackBoxWeight", label: "Вес короба, кг", numeric: "decimal" },
+    { name: "snackGtin", label: "Штрихкод упаковки" },
+    ...commonFields,
   ],
 };
 

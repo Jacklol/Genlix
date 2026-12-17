@@ -19,7 +19,7 @@ import {
 
 import { changeProductState } from "@/app/genlix-admin/(panel)/products/actions";
 import styles from "@/app/genlix-admin/admin.module.css";
-import { categoryFields, categoryLabels, fieldValue, unmanagedCategorySpecs, type FilteredCategory } from "@/lib/catalog/category-fields";
+import { catalogCategories, categoryFields, categoryLabels, fieldValue, unmanagedCategorySpecs, type FilteredCategory } from "@/lib/catalog/category-fields";
 
 type AdminProductFormProps = {
   entity?: CmsProductEntity;
@@ -111,10 +111,7 @@ export function AdminProductForm({
               <label className={styles.field}>
                 <span>Раздел каталога</span>
                 <select aria-label="Раздел каталога" defaultValue={payload.category} name="category">
-                  <option value="meat">Мясо</option>
-                  <option value="bird">Птица</option>
-                  <option value="beer">Пиво</option>
-                  <option value="water">Вода</option>
+                  {catalogCategories.map(category => <option key={category} value={category}>{categoryLabels[category]}</option>)}
                 </select>
               </label>
               <label className={styles.field}>
@@ -171,6 +168,8 @@ export function AdminProductForm({
                   <option value="goulash">Гуляш</option>
                   <option value="fillet">Филе</option>
                   <option value="cutlets">Котлеты</option>
+                  <option value="kebab">Кебаб</option>
+                  <option value="sausage">Колбаса</option>
                 </select>
               </label>
               <label className={styles.field}>
@@ -180,6 +179,7 @@ export function AdminProductForm({
                   <option value="fixed-weight-vacuum">Вакуум, фиксированный вес</option>
                   <option value="variable-weight-vacuum">Вакуум, вес по маркировке</option>
                   <option value="tray-or-box">Лоток / короб</option>
+                  <option value="bag">Пакет</option>
                 </select>
               </label>
               <label className={styles.field}>

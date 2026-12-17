@@ -25,6 +25,7 @@ export const catalogSections = [
   { label: "Птица", href: "/catalog/bird" },
   { label: "Пиво", href: "/catalog/beer" },
   { label: "Вода", href: "/catalog/water" },
+  { label: "Снеки", href: "/catalog/snacks" },
 ] as const;
 
 export const navItems = [

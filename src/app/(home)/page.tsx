@@ -32,7 +32,7 @@ const categories = [
   { name: "Птица", image: "/assets/home/category2.jpg", href: "/catalog/bird" },
   { name: "Пиво", image: "/assets/home/category3.jpg", href: "/catalog/beer" },
   { name: "Вода", image: "/assets/home/category4.jpg", href: "/catalog/water" },
-  { name: "Снеки", image: "/assets/home/category5.jpg", href: "#contacts" },
+  { name: "Снеки", image: "/assets/home/category5.jpg", href: "/catalog/snacks" },
 ] as const;
 
 function Heading({

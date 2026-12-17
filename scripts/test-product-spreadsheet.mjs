@@ -82,6 +82,31 @@ test("previous V1 files can create and update products without photos, and blank
   assert.equal(roundTrip.preview.counts.unchanged, copy.products.length);
 });
 
+test("snacks round-trip through Excel and remain active when importing a legacy workbook", async () => {
+  const wb = await workbook();
+  const snackFields = {
+    title: "Бородинские гренки", brand: "Сиббалт", description: "Гренки с чесноком",
+    detailCategory: "Гренки", packagingDisplay: "Пакет 100 г", shelfLife: "8 месяцев",
+    storage: "По маркировке", snackType: "Гренки", snackWeight: 100,
+    snackGtin: "4606361003467",
+  };
+  for (const [field, value] of Object.entries(snackFields)) set(wb, "snacks", 3, field, value);
+  const plan = await engine.planProductImport(await file(wb), seed, 7, "replace");
+  assert.deepEqual(plan.preview.issues, []);
+  const content = structuredClone(seed);
+  engine.applyProductImport(content, plan);
+  const snack = content.products.find(entity => entity.published?.category === "snacks");
+  assert.equal(engine.productSpreadsheetValues(snack).snackGtin, snackFields.snackGtin);
+  const exported = await engine.exportProductSpreadsheet(content.products);
+  assert.equal((await engine.planProductImport(exported, content, 8, "replace")).preview.counts.unchanged, content.products.length);
+
+  const legacy = await workbook(await readFile(path.join(root, "assets/templates/genlix-products-v1.xlsx")));
+  put(legacy, first);
+  const full = await engine.planProductImport(await file(legacy), content, 8, "full");
+  assert.deepEqual(full.preview.issues, []);
+  assert(!full.archiveIds.includes(snack.id));
+});
+
 test("replacement updates only referenced goods, adds new ones, retains news and fixed product URLs", async () => {
   const wb = await workbook();
   put(wb, first, 3, { title: "Новая подпись существующего товара", videos: "https://youtu.be/M7lc1UVf-VE\nhttps://media.example.com/product.mp4", meatArticle: "0000123" });

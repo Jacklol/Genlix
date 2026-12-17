@@ -53,12 +53,15 @@ export const meatFilterOptions = {
     { value: "goulash", label: "Гуляш" },
     { value: "fillet", label: "Филе" },
     { value: "cutlets", label: "Котлеты" },
+    { value: "kebab", label: "Кебаб" },
+    { value: "sausage", label: "Колбаса" },
   ] satisfies MeatFilterOption<MeatProductType>[],
   packaging: [
     { value: "large-block", label: "Крупный блок" },
     { value: "fixed-weight-vacuum", label: "Вакуум, фиксированный вес" },
     { value: "variable-weight-vacuum", label: "Вакуум, вес по маркировке" },
     { value: "tray-or-box", label: "Лоток / короб" },
+    { value: "bag", label: "Пакет" },
   ] satisfies MeatFilterOption<MeatPackaging>[],
   cooking: [
     { value: "grill", label: "Гриль" },

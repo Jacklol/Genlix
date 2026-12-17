@@ -6,7 +6,7 @@ import { meatFilterOptions } from "@/lib/catalog";
 import { getMeatCatalogSpecs, getMeatDetailSpecs } from "@/lib/catalog/meat-characteristics";
 import type { ProductSpec } from "@/lib/catalog/types";
 import { similarProductsBySlug } from "@/lib/catalog/sections";
-import { categoryDetailSpecs, categoryFields, countryLabels, hasSpecValue, unmanagedCategorySpecs, type CatalogCategory, type FilteredCategory } from "@/lib/catalog/category-fields";
+import { catalogCategories, categoryDetailSpecs, categoryFields, countryLabels, hasSpecValue, unmanagedCategorySpecs, type CatalogCategory, type FilteredCategory } from "@/lib/catalog/category-fields";
 import { availableFilterOptions, commonFilterKeys, productFilterValues, type CategoryCatalogItem, type FilterOption } from "@/lib/catalog/filter-engine";
 import type { NewsArticle } from "@/lib/news";
 
@@ -192,7 +192,7 @@ export async function getPublishedCategoryItems(category: FilteredCategory): Pro
 
 export async function getCatalogCommonOptions(): Promise<Record<CatalogCategory, Record<string, FilterOption[]>>> {
   const entities = await getPublishedProductEntities();
-  return Object.fromEntries((["meat", "bird", "beer", "water"] as const).map((category) => {
+  return Object.fromEntries(catalogCategories.map((category) => {
     const items = entities.filter((entity) => {
       const payload = entity.published as CmsProductPayload;
       return payload.category === category || (category === "bird" && payload.category === "meat" && payload.catalog.meat?.species === "poultry");

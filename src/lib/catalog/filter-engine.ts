@@ -27,7 +27,7 @@ export function productFilterValues(category: FilteredCategory, brand: string, s
   if (meat) {
     values.country = normalizeCountry(meat.country);
     values.channel = meat.channel;
-    values.packaging ??= ({ "fixed-weight-vacuum": "Вакуум", "variable-weight-vacuum": "Вакуум", "tray-or-box": "Лоток / короб", "large-block": "Крупный блок" })[meat.packaging];
+    values.packaging ??= ({ "fixed-weight-vacuum": "Вакуум", "variable-weight-vacuum": "Вакуум", "tray-or-box": "Лоток / короб", "large-block": "Крупный блок", bag: "Пакет" })[meat.packaging];
   }
   return values;
 }
@@ -76,6 +76,6 @@ export function productHref(slug: string, returnTo: string) {
 }
 export function safeCatalogReturn(value: unknown): string | undefined {
   if (typeof value !== "string" || value.length > 2000) return;
-  if (!/^\/catalog\/(?:meat(?:\/(?:beef|lamb))?|bird|beer|water)(?:\?[^#\\\s]*)?$/.test(value)) return;
+  if (!/^\/catalog\/(?:meat(?:\/(?:beef|lamb))?|bird|beer|water|snacks)(?:\?[^#\\\s]*)?$/.test(value)) return;
   return value;
 }

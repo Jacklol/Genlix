@@ -1,7 +1,7 @@
 const STORAGE_KEY = "genlix:catalog-scroll";
 
 export function rememberCatalogPosition() {
-  if (!/^\/catalog\/(?:meat(?:\/(?:beef|lamb))?|bird|beer|water)$/.test(window.location.pathname)) return;
+  if (!/^\/catalog\/(?:meat(?:\/(?:beef|lamb))?|bird|beer|water|snacks)$/.test(window.location.pathname)) return;
   try {
     sessionStorage.setItem(STORAGE_KEY, JSON.stringify({
       href: window.location.pathname + window.location.search,
