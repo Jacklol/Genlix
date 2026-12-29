@@ -17,12 +17,10 @@
   overflow: hidden;
   padding: clamp(40px, 4vw, 72px);
   background-color: var(--hero-overlay);
-  background-image:
+  isolation: isolate;
+  --hero-shade:
     linear-gradient(180deg, rgba(2, 15, 35, 0.1) 12%, rgba(2, 15, 35, 0.88) 100%),
-    linear-gradient(90deg, rgba(2, 15, 35, 0.54), transparent 72%),
-    url("/assets/catalog/meat/primebeef/hero.png");
-  background-position: center;
-  background-size: cover;
+    linear-gradient(90deg, rgba(2, 15, 35, 0.54), transparent 72%);
   color: var(--paper);
 }
 

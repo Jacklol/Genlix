@@ -5,6 +5,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type 
 
 import homeStyles from "@/app/home.module.css";
 import { CatalogSelect } from "@/components/CatalogSelect";
+import { imageUrl } from "@/components/ResponsiveImage/media";
 import { MeatCatalogArtwork, type MeatCatalogLayout } from "@/components/MeatCatalogArtwork";
 import { MEAT_CATALOG_ARTWORK_VIEWBOX, meatCatalogArtworkRegions } from "@/lib/catalog/meat-catalog-artwork";
 import {
@@ -175,7 +176,7 @@ export function MeatCutsMap({
       {!catalogArtwork ? (
         <image
           height={MEAT_CUTS_VIEWBOX.height}
-          href={MEAT_CUTS_IMAGE}
+          href={imageUrl(MEAT_CUTS_IMAGE, 1440)}
           preserveAspectRatio="xMidYMid meet"
           width={MEAT_CUTS_VIEWBOX.width}
         />

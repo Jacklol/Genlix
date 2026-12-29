@@ -1,0 +1,18 @@
+.art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.art img {
+  object-fit: cover;
+  object-position: var(--hero-focus, center);
+}
+
+.art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--hero-shade, #00000073);
+}

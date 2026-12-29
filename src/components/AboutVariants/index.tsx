@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
 import Link from "next/link";
 
 import { ContactRequestModal } from "@/components/ContactRequestModal";
@@ -30,12 +30,15 @@ function Breadcrumb() {
 function Photo({ type, className, priority = false }: { type: "warehouse" | "product"; className?: string; priority?: boolean }) {
   return (
     <div className={`${styles.photo} ${className ?? ""}`}>
-      <Image
+      <ResponsiveImage
         src={type === "warehouse" ? "/assets/about/control2.png" : "/assets/about/video_cover.png"}
         alt={type === "warehouse" ? "Хранение продукции на складе" : "Работа с мясной продукцией"}
         fill
-        sizes="(max-width: 720px) 100vw, (max-width: 1440px) 75vw, 1440px"
-        priority={priority}
+        sizes={className === styles.panorama
+          ? "(max-width: 720px) calc(100vw - 36px), (max-width: 1536px) calc(100vw - 96px), 1440px"
+          : "(max-width: 720px) calc(100vw - 36px), (max-width: 1536px) 48vw, 720px"}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : undefined}
       />
     </div>
   );

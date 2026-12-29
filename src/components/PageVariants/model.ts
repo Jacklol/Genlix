@@ -39,4 +39,5 @@ export const photography = {
   chicken: ["/assets/home/category2.jpg", "Птица для профессиональной кухни"],
   drinks: ["/assets/home/category3.jpg", "Пиво в ассортименте"],
   water: ["/assets/home/category4.jpg", "Вода в ассортименте"],
+  snacks: ["/assets/home/category5.jpg", "Сухарики и гренки"],
 } as const;

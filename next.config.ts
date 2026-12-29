@@ -67,6 +67,11 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // The build fingerprints each image and its encoding settings.
+        source: "/assets/responsive/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      {
         // Supplier filenames contain the original photo's content hash.
         source: "/assets/catalog/meat/supplier-2026-11-23/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],

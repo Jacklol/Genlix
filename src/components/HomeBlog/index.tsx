@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 import { getPublishedNewsArticles } from "@/lib/cms/repository";
@@ -32,7 +32,8 @@ export async function HomeBlog() {
                   className={styles.newsCard}
                   href={item.href}
                 >
-                  <Image className={styles.newsImage} src={item.image} alt="" fill sizes="(max-width: 920px) 100vw, 66vw" loading="lazy" />
+                  <ResponsiveImage className={styles.newsImage} src={item.image} alt="" fill
+                    sizes={getNewsGridClass(index) === styles.newsGridWide ? "(max-width: 920px) 100vw, 66vw" : "(max-width: 920px) 100vw, 33vw"} />
                   <span className={styles.newsShade} />
                   <div>
                     <span>{item.tag}</span>

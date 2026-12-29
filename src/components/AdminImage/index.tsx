@@ -1,9 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 
 import { ProductPhotoPlaceholder } from "@/components/ProductPhotoPlaceholder";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
+import { productVariants } from "@/components/ProductImage";
 
 import styles from "./AdminImage.module.css";
 
@@ -26,7 +27,7 @@ function Photo({ src, alt = "", width = 58, height = 46, compact = true }: Admin
   const isPreview = src.startsWith("blob:");
 
   return (
-    <Image
+    <ResponsiveImage
       alt={alt}
       className={styles.image}
       draggable={false}
@@ -34,7 +35,8 @@ function Photo({ src, alt = "", width = 58, height = 46, compact = true }: Admin
       loading={isPreview ? "eager" : "lazy"}
       onError={() => setFailed(true)}
       src={src}
-      unoptimized={isPreview}
+      sizes={`${width}px`}
+      variants={productVariants(src)}
       width={width}
     />
   );

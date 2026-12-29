@@ -6,6 +6,7 @@ import { Autoplay, EffectFade } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import styles from "@/app/home.module.css";
 import { HeroActions } from "./HeroActions";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
 import "swiper/css";
 import "swiper/css/effect-fade";
 
@@ -83,11 +84,18 @@ export default function SliderHero() {
       >
         {slides.map((slide, index) => (
           <SwiperSlide className={styles.heroSlide} key={slide.eyebrow}>
-            <div
-              className={styles.heroSlideImage}
-              style={{ backgroundImage: `url("${slide.image}")`, backgroundPosition: slide.position }}
-              aria-hidden="true"
-            />
+            <div className={styles.heroSlideImage} aria-hidden="true">
+              <ResponsiveImage
+                src={slide.image}
+                alt=""
+                fill
+                sizes="100vw"
+                style={{ objectFit: "cover", objectPosition: slide.position }}
+                loading={index === 0 ? "eager" : "lazy"}
+                enabled={index === activeIndex || (!reducedMotion && index === (activeIndex + 1) % slides.length)}
+                fetchPriority={index === activeIndex ? "high" : "low"}
+              />
+            </div>
             <div className={styles.shell}>
               <div className={styles.sliderCopy}>
                 <p className={styles.eyebrow}>{slide.eyebrow}</p>

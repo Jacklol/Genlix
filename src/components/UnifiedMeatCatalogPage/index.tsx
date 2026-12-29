@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
-import { preload } from "react-dom";
+import { HeroImage } from "@/components/ResponsiveImage/HeroImage";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Footer } from "@/components/Footer";
@@ -58,6 +58,7 @@ function MeatHeroCopy({ speciesPage }: Pick<UnifiedMeatCatalogPageProps, "specie
   }
   return (
     <div className={styles.heroContent}>
+      <HeroImage src="/assets/catalog/meat/primebeef/hero.png" />
       <div className={homeStyles.shell}>
         <div className={styles.heroCopy}>
           <p>{content.eyebrow}</p>
@@ -73,9 +74,6 @@ export function MeatCatalogFrame({ children, speciesPage }: {
   children: ReactNode;
   speciesPage?: DedicatedSpecies;
 }) {
-  if (speciesPage !== "beef") {
-    preload("/assets/catalog/meat/primebeef/hero.webp", { as: "image", fetchPriority: "high" });
-  }
   return (
     <main className={homeStyles.page}>
       <Header activeLink="Каталог" static />

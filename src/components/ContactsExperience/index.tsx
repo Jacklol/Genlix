@@ -1,4 +1,5 @@
-import Image from "next/image";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
+import { SiteLink } from "@/components/SiteLink";
 
 import { ContactRequestForm } from "@/components/ContactRequestForm";
 import { ContactLocationIcon } from "@/components/icons/ContactLocationIcon";
@@ -41,16 +42,7 @@ function OfficeMap() {
         aria-label={`Открыть карту — ${officeLocation.address}`}
       >
         <div className={styles.mapTiles} aria-hidden="true">
-          {[0, 1, 2].flatMap((row) => [0, 1, 2].map((column) => (
-            <Image
-              src={`/assets/contacts/map/${row}-${column}.png`}
-              width={256}
-              height={256}
-              alt=""
-              unoptimized
-              key={`${row}-${column}`}
-            />
-          )))}
+          <ResponsiveImage src="/assets/contacts/map" alt="" sizes="768px" />
         </div>
         <span className={styles.mapPin} aria-hidden="true"><ContactLocationIcon /></span>
         <span className={styles.mapOpen}>Открыть карту</span>
@@ -73,7 +65,7 @@ export function ContactsExperience() {
       <section className={styles.hero} aria-labelledby="contacts-title">
         <div className={styles.shell}>
           <nav className={styles.breadcrumb} aria-label="Хлебные крошки">
-            <a href="/">Главная</a>
+            <SiteLink href="/">Главная</SiteLink>
             <span aria-hidden="true">/</span>
             <span aria-current="page">Контакты</span>
           </nav>

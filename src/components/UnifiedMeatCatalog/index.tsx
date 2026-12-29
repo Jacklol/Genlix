@@ -586,7 +586,7 @@ export function UnifiedMeatCatalog({
           ) : null}
 
           {filteredProducts.length > 0 ? (
-            <CatalogProductGrid products={filteredProducts} className={styles.grid} returnTo={buildCatalogHref(
+            <CatalogProductGrid meat belowFold={bullHero} products={filteredProducts} className={styles.grid} returnTo={buildCatalogHref(
               speciesPage ? `/catalog/meat/${speciesPage}` : "/catalog/meat", appliedFilters, !speciesPage,
             )} />
           ) : (

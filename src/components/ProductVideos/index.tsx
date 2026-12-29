@@ -2,6 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getProductVideo, type ProductVideo } from "@/lib/catalog/product-videos";
+import { DeferredImage } from "@/components/ResponsiveImage/DeferredImage";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
+import { imageUrl } from "@/components/ResponsiveImage/media";
+import { productVariants } from "@/components/ProductImage";
 
 import styles from "./ProductVideos.module.css";
 
@@ -86,20 +90,26 @@ export function ProductVideos({ videos, title, poster }: ProductVideosProps) {
               setActiveVideoUrl(video.url);
             }}
           >
-            {video.type === "youtube" || poster ? (
-              // Dynamic YouTube thumbnails and the product photo avoid preloading video files.
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
+            {video.type === "youtube" ? (
+              <DeferredImage
                 className={styles.thumbnail}
-                src={video.type === "youtube" ? `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg` : poster}
+                src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
                 alt=""
-                loading="lazy"
-                decoding="async"
+                onError={(event) => { event.currentTarget.hidden = true; }}
+              />
+            ) : poster ? (
+              <ResponsiveImage
+                className={styles.thumbnail}
+                src={poster}
+                variants={productVariants(poster)}
+                sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 18vw"
+                fill
+                alt=""
                 onError={(event) => { event.currentTarget.hidden = true; }}
               />
             ) : null}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className={styles.playIcon} src="/assets/catalog/video/play.svg" width="40" height="40" alt="" />
+            <img className={styles.playIcon} src="/assets/catalog/video/play.svg" width="40" height="40" loading="lazy" alt="" />
             {video.type === "file" ? <span className={styles.fileFormat} aria-hidden="true">{video.format.toUpperCase()}</span> : null}
           </button>
         ))}
@@ -148,7 +158,7 @@ export function ProductVideos({ videos, title, poster }: ProductVideosProps) {
               className={styles.player}
               ref={filePlayerRef}
               src={activeVideo.url}
-              poster={poster}
+              poster={poster ? imageUrl(poster, 720, productVariants(poster)) : undefined}
               controls
               autoPlay
               playsInline

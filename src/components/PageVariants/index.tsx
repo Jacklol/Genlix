@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
 import Link from "next/link";
 
 import { ContactRequestForm } from "@/components/ContactRequestForm";
@@ -24,11 +24,11 @@ const audiences: readonly Detail[] = [
   ["Розничные сети", "Ассортимент и фасовка для магазина. Согласуем категории и условия приёмки."],
 ];
 
-function Photo({ media, prominent = false }: { media: Media; prominent?: boolean }) {
+function Photo({ media, prominent = false, sizes = "(max-width: 740px) 100vw, 50vw" }: { media: Media; prominent?: boolean; sizes?: string }) {
   const [src, alt] = photography[media];
   return (
     <figure className={styles.photo}>
-      <Image src={src} alt={alt} fill sizes="(max-width: 740px) 100vw, (max-width: 1150px) 75vw, 1200px" loading={prominent ? "eager" : "lazy"} />
+      <ResponsiveImage src={src} alt={alt} fill sizes={sizes} loading={prominent ? "eager" : "lazy"} fetchPriority={prominent ? "high" : undefined} />
       {["office", "kitchen", "logistics", "table", "community"].includes(media) && (
         <figcaption className={styles.photoNote}>Иллюстрация</figcaption>
       )}
@@ -70,14 +70,13 @@ function Address() {
   return <div className={styles.address}><address>{officeLocation.address}</address><p>{officeLocation.hours}</p></div>;
 }
 
-function Map() {
+function Map({ prominent = false }: { prominent?: boolean }) {
   return (
     <div className={styles.map}>
       <a className={styles.mapLink} href={routeUrl} target="_blank" rel="noreferrer" aria-label="Построить маршрут до офиса Genlix">
         <div className={styles.tiles} aria-hidden="true">
-          {[0, 1, 2].flatMap((row) => [0, 1, 2].map((column) => (
-            <Image key={`${row}-${column}`} src={`/assets/contacts/map/${row}-${column}.png`} alt="" width={256} height={256} unoptimized />
-          )))}
+          <ResponsiveImage src="/assets/contacts/map" alt="" sizes="768px"
+            loading={prominent ? "eager" : "lazy"} fetchPriority={prominent ? "high" : undefined} />
         </div>
         <span className={styles.pin} aria-hidden="true"><ContactLocationIcon /></span>
       </a>
@@ -128,11 +127,17 @@ function ContactSection({ block }: { block: ContactBlock }) {
 }
 
 function Range() {
-  const media = ["meat", "chicken", "drinks", "water"] as const;
+  const media: Record<typeof catalogSections[number]["href"], Media> = {
+    "/catalog/meat": "meat",
+    "/catalog/bird": "chicken",
+    "/catalog/beer": "drinks",
+    "/catalog/water": "water",
+    "/catalog/snacks": "snacks",
+  };
   return (
     <div className={styles.range}>
-      {catalogSections.map(({ label, href }, i) => (
-        <Link key={href} href={href} prefetch={false}><Photo media={media[i]} /><span>{label}</span></Link>
+      {catalogSections.map(({ label, href }) => (
+        <Link key={href} href={href} prefetch={false}><Photo media={media[href]} sizes="(max-width: 740px) 50vw, 20vw" /><span>{label}</span></Link>
       ))}
     </div>
   );
@@ -192,13 +197,13 @@ export function PageVariant({ page, look }: { page: "contacts"; look: Concept<Co
             )}
             {scene === "map" && <div id="location"><Address /></div>}
           </div>
-          {scene === "map" && <div className={styles.visual}><Map /></div>}
+          {scene === "map" && <div className={styles.visual}><Map prominent /></div>}
           {scene === "tabs" && <div className={styles.visual}><Topics items={contact ? contactTopics : audiences} /></div>}
           {scene === "form" && <div className={styles.form} id="request"><ContactRequestForm /></div>}
           {concept.image && (
             <div className={styles.visual}>
-              <Photo media={concept.image} prominent />
-              {concept.second && <Photo media={concept.second} prominent={scene === "diptych"} />}
+              <Photo media={concept.image} prominent sizes={["cover", "caption", "ledger"].includes(scene) ? "100vw" : undefined} />
+              {concept.second && <Photo media={concept.second} />}
             </div>
           )}
           {heroDetails && <div className={styles.heroDetails}><Details items={look.details} numbered={scene === "steps"} /></div>}

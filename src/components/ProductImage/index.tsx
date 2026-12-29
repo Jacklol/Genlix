@@ -1,46 +1,34 @@
-import Image, { getImageProps } from "next/image";
+import { ResponsiveImage, type ResponsiveImageProps } from "@/components/ResponsiveImage";
+import { variantsFor, type PhotoSet, type Variant } from "@/components/ResponsiveImage/media";
 
+import catalogMedia from "./catalog-media.json";
 import indilightMedia from "./indilight-media.json";
 import aleksandrovMedia from "./aleksandrov-media.json";
 import snacksPrimebeefMedia from "./snacks-primebeef-media.json";
 
-type Props = {
-  alt: string;
-  className: string;
-  src: string;
-  sizes: string;
-  priority?: boolean;
-  loading?: "eager" | "lazy";
-};
-
-type PhotoVariants = Record<string, { src: string; width: number }[] | undefined>;
-
-const preparedPhotos: PhotoVariants = {
+const prepared: Record<string, PhotoSet | undefined> = catalogMedia;
+const supplierPhotos: Record<string, Variant[] | undefined> = {
   ...indilightMedia,
   ...aleksandrovMedia,
+  ...snacksPrimebeefMedia,
 };
-const packagingPhotos: PhotoVariants = snacksPrimebeefMedia;
 
-export function ProductImage(props: Props) {
-  const { alt, className, loading, priority, sizes, src } = props;
-  const packageVariants = packagingPhotos[src];
-  const variants = packageVariants ?? preparedPhotos[src];
-  if (!variants?.length) return <Image {...props} alt={alt} fill />;
+export function productVariants(src: string) {
+  const variants = variantsFor(src, prepared[src]);
+  const supplier = supplierPhotos[src];
+  return supplier ? [...variants, ...supplier] : variants;
+}
 
-  const { props: image } = getImageProps({
-    alt,
-    className,
-    src: (variants[1] ?? variants[0]).src,
-    fill: true,
-    unoptimized: true,
-    loading: priority ? "eager" : loading,
-    fetchPriority: priority ? "high" : undefined,
-  });
-  const srcSet = variants.map(({ src, width }) => `${src} ${width}w`).join(", ");
-  const style = packageVariants ? { ...image.style, objectFit: "contain" as const, backgroundColor: "#fff" } : image.style;
-
-  // The files already have the declared widths. Send them straight to the
-  // browser so a cold request never needs the Next.js optimizer.
-  /* eslint-disable-next-line @next/next/no-img-element */
-  return <img {...image} alt={alt} sizes={sizes} srcSet={srcSet} style={style} />;
+export function ProductImage({ src, alt, ...props }: ResponsiveImageProps) {
+  const packaged = Object.hasOwn(snacksPrimebeefMedia, src);
+  return (
+    <ResponsiveImage
+      {...props}
+      src={src}
+      alt={alt}
+      fill
+      variants={productVariants(src)}
+      style={packaged ? { objectFit: "contain", backgroundColor: "#fff" } : props.style}
+    />
+  );
 }

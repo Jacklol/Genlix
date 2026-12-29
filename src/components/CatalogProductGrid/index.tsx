@@ -9,10 +9,12 @@ import styles from "./CatalogProductGrid.module.css";
 
 const PAGE_SIZE = 24;
 
-export function CatalogProductGrid({ products, returnTo, className }: {
+export function CatalogProductGrid({ products, returnTo, className, meat = false, belowFold = false }: {
   products: ProductCardData[];
   returnTo: string;
   className: string;
+  meat?: boolean;
+  belowFold?: boolean;
 }) {
   const query = useSearchParams();
   const search = query.toString();
@@ -38,7 +40,8 @@ export function CatalogProductGrid({ products, returnTo, className }: {
       {products.slice(0, count).map((product, index) => <ProductCard
         key={product.slug ?? product.title}
         {...product}
-        eagerImage={index < 4}
+        eagerImage={!belowFold && index === 0}
+        imageSizes={meat ? "(max-width: 600px) calc(100vw - 32px), (max-width: 960px) calc(50vw - 40px), (max-width: 1856px) 32vw, 574px" : undefined}
         href={product.slug ? productHref(product.slug, returnPath) : undefined}
       />)}
     </div>

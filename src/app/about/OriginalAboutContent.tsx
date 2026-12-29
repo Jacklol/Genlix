@@ -2,6 +2,8 @@ import { AboutPhilosophySection } from "@/components/AboutPhilosophySection";
 import { AboutTeamSlider } from "@/components/AboutTeamSlider";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CommercialProposalSection } from "@/components/CommercialProposalSection";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
+import { HeroImage } from "@/components/ResponsiveImage/HeroImage";
 import homeStyles from "@/app/home.module.css";
 
 import styles from "./about.module.css";
@@ -56,6 +58,7 @@ export function OriginalAboutContent() {
       />
 
       <section className={styles.hero} aria-labelledby="about-hero-title">
+        <HeroImage src="/assets/about/hero.png" />
         <div className={styles.heroInner}>
           <h1 className={styles.title} id="about-hero-title">
             Качество, на котором строятся партнёрства
@@ -92,12 +95,11 @@ export function OriginalAboutContent() {
             </div>
 
             <div className={styles.geographyMapWrap}>
-              <img
+              <ResponsiveImage
                 alt="Карта Беларуси с регионами поставок Genlix"
                 className={styles.geographyMap}
-                height={520}
                 src="/assets/about/map.png"
-                width={720}
+                sizes="(max-width: 920px) 100vw, 720px"
               />
             </div>
           </div>
@@ -125,7 +127,7 @@ export function OriginalAboutContent() {
           <div className={styles.controlGrid}>
             {controlItems.map((item) => (
               <article className={styles.controlCard} key={item.title}>
-                <img alt="" className={styles.controlCardImage} height={286} src={item.image} width={560} />
+                <ResponsiveImage alt="" className={styles.controlCardImage} sizes="(max-width: 920px) 100vw, 33vw" src={item.image} />
                 <div className={styles.controlCardBody}>
                   <p className={styles.controlCardTag}>{item.tag}</p>
                   <h3 className={styles.controlCardTitle}>{item.title}</h3>
@@ -158,12 +160,11 @@ export function OriginalAboutContent() {
             {certificateItems.map((item) => (
               <article className={styles.certificateCard} key={item.title}>
                 <div className={styles.certificateImageWrap}>
-                  <img
+                  <ResponsiveImage
                     alt=""
                     className={styles.certificateImage}
-                    height={280}
                     src={item.image}
-                    width={400}
+                    sizes="(max-width: 920px) calc(100vw - 56px), 30vw"
                   />
                 </div>
                 <div className={styles.certificateBody}>

@@ -3,11 +3,7 @@
   height: 500px;
   overflow: hidden;
   background-color: var(--hero-overlay);
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
-    url("/assets/about/hero.png");
-  background-position: center;
-  background-size: cover;
+  isolation: isolate;
   color: var(--paper);
 }
 

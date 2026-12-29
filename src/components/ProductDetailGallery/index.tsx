@@ -17,6 +17,9 @@ export function ProductDetailGallery({ images, title }: ProductDetailGalleryProp
   const activeImage = selectedImage && images.includes(selectedImage) ? selectedImage : images[0];
   const thumbnails = images.slice(0, 4);
   const hasThumbnails = images.length > 1;
+  const mainSizes = hasThumbnails
+    ? "(max-width: 920px) calc(100vw - 32px), (max-width: 1100px) 85vw, (max-width: 1856px) 46vw, 825px"
+    : "(max-width: 1100px) calc(100vw - 32px), (max-width: 1856px) 55vw, 985px";
 
   const thumbnail = (image: string, index: number) => (
     <button
@@ -31,7 +34,7 @@ export function ProductDetailGallery({ images, title }: ProductDetailGalleryProp
         alt=""
         className={styles.thumbImage}
         loading="lazy"
-        sizes="(max-width: 920px) 22vw, 140px"
+        sizes={image === images[0] ? mainSizes : "(max-width: 600px) 22vw, (max-width: 920px) 140px, clamp(84px, 8vw, 140px)"}
         src={image}
       />
     </button>
@@ -53,8 +56,9 @@ export function ProductDetailGallery({ images, title }: ProductDetailGalleryProp
           <ProductImage
             alt={`${title} — фото ${images.indexOf(activeImage) + 1}`}
             className={styles.mainImage}
-            priority={activeImage === images[0]}
-            sizes="(max-width: 1100px) calc(100vw - 32px), 55vw"
+            loading="eager"
+            fetchPriority="high"
+            sizes={mainSizes}
             src={activeImage}
           />
         ) : (

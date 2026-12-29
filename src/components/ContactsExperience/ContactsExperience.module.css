@@ -60,7 +60,7 @@
 
 .map { position: relative; min-height: 400px; overflow: hidden; isolation: isolate; background: #dde6ee; }
 .mapPreview { position: absolute; inset: 0; display: block; overflow: hidden; }
-.mapTiles { position: absolute; top: 50%; left: 50%; display: grid; grid-template-columns: repeat(3, 1fr); width: max(110%, 768px); aspect-ratio: 1; transform: translate(-54.91792593%, -58.03051073%); filter: grayscale(1) contrast(0.83) brightness(1.1); }
+.mapTiles { position: absolute; top: 50%; left: 50%; width: max(110%, 768px); aspect-ratio: 1; transform: translate(-54.91792593%, -58.03051073%); filter: grayscale(1) contrast(0.83) brightness(1.1); }
 .mapTiles img { display: block; width: 100%; height: 100%; }
 .mapPreview::after { content: ""; position: absolute; inset: 0; background: #729bd01c; pointer-events: none; }
 .mapPin { position: absolute; z-index: 1; top: 50%; left: 50%; display: grid; place-items: center; width: 58px; height: 58px; border: 5px solid white; border-radius: 50% 50% 50% 0; background: var(--ink-deep); color: white; box-shadow: 0 6px 28px #05204c30; transform: translate(-50%, -100%) rotate(-45deg); }

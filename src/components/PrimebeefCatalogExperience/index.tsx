@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import homeStyles from "@/app/home.module.css";
 import { MeatCatalogBrowser } from "@/components/MeatCatalogBrowser";
 import { MeatCutsMap } from "@/components/MeatCutsMap";
+import { HeroImage } from "@/components/ResponsiveImage/HeroImage";
 import type { MeatCatalogItem } from "@/lib/catalog";
 import type { MeatCutRegion } from "@/lib/meat-cuts";
 
@@ -62,6 +63,7 @@ export function PrimebeefCatalogExperience({
     <>
       <section className={styles.splitHero} aria-label="Primebeef и карта мясных отрубов">
         <div className={styles.heroPane}>
+          <HeroImage src="/assets/catalog/meat/primebeef/hero.png" />
           <div className={styles.heroCopy}>
             <p className={styles.brandBadge}>
               <strong>Primebeef</strong>

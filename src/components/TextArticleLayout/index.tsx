@@ -6,6 +6,8 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { RichArticleContent } from "@/components/RichArticleContent";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
+import { imageDimensions } from "@/components/ResponsiveImage/media";
 import { SubscribeSection } from "@/components/SubscribeSection";
 import type { TextContentBlock } from "@/lib/text-content";
 import { navItems } from "@/lib/site-data";
@@ -98,8 +100,9 @@ export function TextArticleLayout({
 
               {image ? (
                 <figure className={styles.cover}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img alt="" height={520} src={image} width={1200} />
+                  <ResponsiveImage alt="" src={image} loading="eager" fetchPriority="high"
+                    sizes="(max-width: 1100px) 100vw, (max-width: 1856px) calc(100vw - 520px), 1312px"
+                    {...(imageDimensions(image) ?? { width: 1200, height: 520 })} />
                 </figure>
               ) : null}
 

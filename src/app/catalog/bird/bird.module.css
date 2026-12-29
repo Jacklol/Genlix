@@ -5,11 +5,7 @@
   flex-direction: column;
   overflow: hidden;
   background-color: var(--hero-overlay);
-  background-image:
-    linear-gradient(#00000073, #00000073),
-    url("/assets/catalog/bird/hero.png");
-  background-position: center;
-  background-size: cover;
+  isolation: isolate;
   color: var(--paper);
 }
 

@@ -1,4 +1,6 @@
 import { Fragment, type CSSProperties, type ReactNode } from "react";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
+import { imageDimensions } from "@/components/ResponsiveImage/media";
 import { richBackgroundColors, richTextColors, type RichBlock, type RichInline, type RichProps, type RichStyles } from "@/lib/rich-text";
 import styles from "./RichArticleContent.module.css";
 
@@ -49,8 +51,9 @@ function Blocks({ blocks }: { blocks: RichBlock[] }) {
       case "quote": element = <blockquote style={css}>{inline}</blockquote>; break;
       case "divider": element = <hr />; break;
       case "image": element = block.props.url ? <figure style={{ ...css, maxWidth: block.props.previewWidth, marginLeft: block.props.textAlignment === "right" ? "auto" : undefined, marginRight: block.props.textAlignment === "left" ? "auto" : undefined }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={block.props.url} alt={block.props.caption || block.props.name || "Иллюстрация к статье"} loading="lazy" />
+        <ResponsiveImage src={block.props.url} alt={block.props.caption || block.props.name || "Иллюстрация к статье"}
+          sizes={block.props.previewWidth ? `(max-width: ${block.props.previewWidth}px) 100vw, ${block.props.previewWidth}px` : "(max-width: 1100px) 100vw, 70vw"}
+          {...(imageDimensions(block.props.url) ?? { width: 1200, height: 800 })} />
         {block.props.caption ? <figcaption>{block.props.caption}</figcaption> : null}
       </figure> : null; break;
       case "table": {

@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
 import { EffectFade, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
@@ -66,10 +67,11 @@ function getMember(index: number, offset: number) {
 
 type TeamSlideProps = {
   index: number;
+  enabled: boolean;
   onNavigate: (targetIndex: number) => void;
 };
 
-function TeamSlide({ index, onNavigate }: TeamSlideProps) {
+function TeamSlide({ index, enabled, onNavigate }: TeamSlideProps) {
   const active = teamMembers[index];
   const previous = getMember(index, -1);
   const sideMembers = [1, 2, 3].map((offset) => ({
@@ -85,16 +87,16 @@ function TeamSlide({ index, onNavigate }: TeamSlideProps) {
         type="button"
         onClick={() => onNavigate((index - 1 + teamMembers.length) % teamMembers.length)}
       >
-        <img alt="" className={styles.prevImage} height={290} src={previous.image} width={277} />
+        <ResponsiveImage alt="" className={styles.prevImage} src={previous.image} sizes="277px" enabled={enabled} />
       </button>
 
       <div className={styles.mainWrap}>
-        <img
+        <ResponsiveImage
           alt={active.name}
           className={styles.mainImage}
-          height={543}
+          enabled={enabled}
           src={active.image}
-          width={574}
+          sizes="(max-width: 920px) calc(100vw - 32px), 574px"
         />
       </div>
 
@@ -114,7 +116,7 @@ function TeamSlide({ index, onNavigate }: TeamSlideProps) {
               type="button"
               onClick={() => onNavigate(targetIndex)}
             >
-              <img alt="" className={styles.thumbImage} height={290} src={member.image} width={277} />
+              <ResponsiveImage alt="" className={styles.thumbImage} src={member.image} sizes="(max-width: 920px) 30vw, 277px" enabled={enabled} />
             </button>
           ))}
         </div>
@@ -125,6 +127,7 @@ function TeamSlide({ index, onNavigate }: TeamSlideProps) {
 
 export function AboutTeamSlider() {
   const swiperRef = useRef<SwiperType | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   const navigateTo = (targetIndex: number) => {
     swiperRef.current?.slideTo(targetIndex, TRANSITION_MS);
@@ -137,6 +140,7 @@ export function AboutTeamSlider() {
         effect="fade"
         fadeEffect={{ crossFade: true }}
         modules={[EffectFade, Pagination]}
+        onActiveIndexChange={(swiper) => setActiveIndex(swiper.activeIndex)}
         onSwiper={(swiper) => {
           swiperRef.current = swiper;
         }}
@@ -146,7 +150,7 @@ export function AboutTeamSlider() {
       >
         {teamMembers.map((member, index) => (
           <SwiperSlide className={styles.swiperSlide} key={member.id}>
-            <TeamSlide index={index} onNavigate={navigateTo} />
+            <TeamSlide index={index} enabled={index === activeIndex} onNavigate={navigateTo} />
           </SwiperSlide>
         ))}
       </Swiper>

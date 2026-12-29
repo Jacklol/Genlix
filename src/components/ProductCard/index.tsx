@@ -85,7 +85,8 @@ export function ProductCard({
   specs,
   recommendation,
   eagerImage = false,
-}: ProductCardData & { eagerImage?: boolean }) {
+  imageSizes = "(max-width: 920px) calc(100vw - 32px), (max-width: 1100px) 48vw, (max-width: 1856px) 32vw, 574px",
+}: ProductCardData & { eagerImage?: boolean; imageSizes?: string }) {
   const badgeData = badge ? badgeStyles[badge] : null;
   const productHref = href ?? (slug ? `/catalog/product/${slug}` : undefined);
 
@@ -95,7 +96,7 @@ export function ProductCard({
         alt={brand ? `${title} — ${brand}` : title}
         className={styles.mediaImage}
         loading={eagerImage ? "eager" : "lazy"}
-        sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 920px) calc(50vw - 36px), (max-width: 1280px) 33vw, 25vw"
+        sizes={imageSizes}
         src={image}
       /> : <ProductPhotoPlaceholder />}
       {badgeData ? (

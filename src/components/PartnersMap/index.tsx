@@ -10,6 +10,7 @@ import {
 } from "react";
 
 import { PartnersMapMarkerIcon } from "@/components/icons/PartnersMapMarkerIcon";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
 import {
   partnerLocations,
   PARTNERS_MAP_IMAGE,
@@ -133,7 +134,8 @@ export function PartnersMap() {
   }, [activeLocation]);
 
   useLayoutEffect(() => {
-    updatePopupPosition();
+    const frame = window.requestAnimationFrame(updatePopupPosition);
+    return () => window.cancelAnimationFrame(frame);
   }, [updatePopupPosition]);
 
   useEffect(() => {
@@ -159,12 +161,15 @@ export function PartnersMap() {
   return (
     <div className={styles.root}>
       <div className={styles.mapWrap} ref={mapWrapRef} onClick={handleMapClick}>
-        <img
+        <ResponsiveImage
           alt="Карта ресторанов и магазинов Primebeef в Беларуси"
           className={styles.mapImage}
           height={PARTNERS_MAP_VIEWBOX.height}
           src={PARTNERS_MAP_IMAGE}
           width={PARTNERS_MAP_VIEWBOX.width}
+          loading="eager"
+          fetchPriority="high"
+          sizes="(max-width: 920px) calc(100vw - 32px), (max-width: 1448px) 90vw, 1448px"
         />
 
         <div className={styles.markers}>

@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, useState, type CSSProperties } from "react";
+import { useId, useState } from "react";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
 
 import {
   featuredNewsArticle as defaultFeaturedArticle,
@@ -63,11 +64,10 @@ export function NewsPageContent({
 
       {showFeatured ? (
         <article className={styles.featured}>
-          <div
-            className={styles.featuredMedia}
-            style={{ "--featured-image": `url("${featuredArticle.image}")` } as CSSProperties}
-            aria-hidden="true"
-          />
+          <div className={styles.featuredMedia} aria-hidden="true">
+            <ResponsiveImage alt="" src={featuredArticle.image} fill loading="eager" fetchPriority="high"
+              sizes="(max-width: 920px) calc(100vw - 32px), (max-width: 1856px) 66vw, 1174px" />
+          </div>
 
           <div className={styles.featuredPanel}>
             <p className={styles.featuredLabel}>{featuredArticle.tag}</p>
@@ -92,9 +92,12 @@ export function NewsPageContent({
               <a
                 className={styles.cardMediaLink}
                 href={article.href}
-                style={{ "--card-image": `url("${article.image}")` } as CSSProperties}
+                aria-label={article.title}
               >
-                <div className={styles.cardMedia} aria-hidden="true" />
+                <div className={styles.cardMedia} aria-hidden="true">
+                  <ResponsiveImage alt="" src={article.image} fill
+                    sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 920px) 48vw, (max-width: 1856px) 32vw, 574px" />
+                </div>
               </a>
 
               <div className={styles.cardBody}>

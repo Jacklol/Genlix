@@ -92,11 +92,13 @@
 }
 
 .image {
+  position: relative;
   height: 286px;
   background-color: var(--hero-overlay);
-  background-image: var(--card-image);
-  background-position: center;
-  background-size: cover;
+}
+
+.image img {
+  object-fit: cover;
 }
 
 .body {

@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { ProductImage } from "@/components/ProductImage";
 
 import homeStyles from "@/app/home.module.css";
 
@@ -50,7 +50,9 @@ export function CatalogProductsSection({
           {products.map((product) => {
             const cardContent = (
               <>
-                <div className={styles.image} aria-hidden="true" />
+                <div className={styles.image} aria-hidden="true">
+                  <ProductImage src={product.image} alt="" sizes="(max-width: 920px) 100vw, (max-width: 1100px) 50vw, 33vw" />
+                </div>
                 <div className={styles.body}>
                   <h3 className={styles.name}>{product.name}</h3>
                   <p className={styles.meta}>{product.meta}</p>
@@ -63,7 +65,6 @@ export function CatalogProductsSection({
                 className={styles.card}
                 href={product.href}
                 key={`${product.name}-${product.image}`}
-                style={{ "--card-image": `url("${product.image}")` } as CSSProperties}
               >
                 {cardContent}
               </a>
@@ -71,7 +72,6 @@ export function CatalogProductsSection({
               <article
                 className={styles.card}
                 key={`${product.name}-${product.image}`}
-                style={{ "--card-image": `url("${product.image}")` } as CSSProperties}
               >
                 {cardContent}
               </article>

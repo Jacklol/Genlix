@@ -1,7 +1,8 @@
 "use client";
 
-import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties } from "react";
-import Image from "next/image";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
+import { imageUrl } from "@/components/ResponsiveImage/media";
 import { HeroActions } from "./HeroActions";
 
 import styles from "@/app/home.module.css";
@@ -148,7 +149,9 @@ const supplyCycleDuration = supplyWaveDuration * supplyWaveCount;
 function StaticHero() {
   return (
     <>
-      <div className={styles.heroParallax} aria-hidden="true" />
+      <div className={styles.heroParallax} aria-hidden="true">
+        <ResponsiveImage src="/assets/home/hero-map.png" alt="" fill sizes="100vw" style={{ objectFit: "cover" }} loading="eager" fetchPriority="high" />
+      </div>
       <div className={styles.heroGlow} aria-hidden="true" />
       <div className={styles.shell}>
         <div className={styles.heroCopy}>
@@ -194,7 +197,7 @@ function VideoHero({ active }: { active: boolean }) {
         loop
         playsInline
         preload="metadata"
-        poster="/assets/about/video_cover.png"
+        poster={imageUrl("/assets/about/video_cover.png", 1080)}
         aria-hidden="true"
       >
         <source src="/assets/home/hero-video.mp4" type="video/mp4" />
@@ -241,8 +244,14 @@ type SupplyMapHeroProps = {
 };
 
 function SupplyMapHero({ visualOnly = false, forcePaused = false, illuminated = false, growing = false, onMapReady }: SupplyMapHeroProps = {}) {
+  const mapRef = useRef<HTMLImageElement>(null);
   const [paused, setPaused] = useState(false);
   const [pageHidden, setPageHidden] = useState(false);
+
+  useEffect(() => {
+    // A cached image can finish before React attaches the load handler.
+    if (mapRef.current?.complete) onMapReady?.();
+  }, [onMapReady]);
 
   useEffect(() => {
     const updateVisibility = () => setPageHidden(document.hidden);
@@ -262,14 +271,15 @@ function SupplyMapHero({ visualOnly = false, forcePaused = false, illuminated = 
         aria-hidden="true"
       >
         <div className={styles.supplyMapPlane}>
-          <Image
+          <ResponsiveImage
+            ref={mapRef}
             className={styles.supplyMapImage}
             src="/assets/home/hero-map-clean.png"
             alt=""
             fill
-            sizes="(max-aspect-ratio: 1823/863) 212vh, 100vw"
-            quality={90}
-            preload
+            sizes="(max-width: 600px) 102vh, (max-width: 920px) 110vh, (max-aspect-ratio: 1823/863) 212vh, 100vw"
+            loading="eager"
+            fetchPriority="high"
             onLoad={onMapReady}
             onError={onMapReady}
           />
@@ -429,24 +439,35 @@ function SupplyMapHero({ visualOnly = false, forcePaused = false, illuminated = 
 }
 
 function JourneySequence({ onReplay }: { onReplay: () => void }) {
+  const sequenceRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const mapElapsedRef = useRef(0);
   const [paused, setPaused] = useState(true);
   const [pageHidden, setPageHidden] = useState(false);
+  const [offscreen, setOffscreen] = useState(false);
   const [introComplete, setIntroComplete] = useState(false);
   const [videoStarted, setVideoStarted] = useState(false);
   const [mapCycle, setMapCycle] = useState(0);
   const [sceneIndex, setSceneIndex] = useState(0);
   const [playbackIssue, setPlaybackIssue] = useState<"blocked" | "error" | null>(null);
   const [mapReady, setMapReady] = useState(false);
+  const markMapReady = useCallback(() => setMapReady(true), []);
   const [videoEnabled, setVideoEnabled] = useState(false);
-  const motionPaused = paused || pageHidden;
+  const motionPaused = paused || pageHidden || offscreen;
   const videoVisible = videoStarted && playbackIssue !== "error";
   const activeSceneIndex = videoVisible ? sceneIndex + 1 : 0;
 
   useEffect(() => {
+    if (!sequenceRef.current || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => setOffscreen(!entry.isIntersecting));
+    observer.observe(sequenceRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updatePreference = () => setPaused(preference.matches);
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    const updatePreference = () => setPaused(preference.matches || !!connection?.saveData || ["slow-2g", "2g"].includes(connection?.effectiveType ?? ""));
     const updateVisibility = () => setPageHidden(document.hidden);
     updatePreference();
     updateVisibility();
@@ -513,9 +534,9 @@ function JourneySequence({ onReplay }: { onReplay: () => void }) {
   const playLabel = playbackIssue && introComplete ? "Запустить видео" : paused ? "Продолжить" : "Пауза";
 
   return (
-    <div className={styles.journeySequence} data-map-ready={mapReady} data-story-stage={videoVisible ? "video" : "map"} data-story-scene={journeyScenes[activeSceneIndex].id}>
+    <div ref={sequenceRef} className={styles.journeySequence} data-map-ready={mapReady} data-story-stage={videoVisible ? "video" : "map"} data-story-scene={journeyScenes[activeSceneIndex].id}>
       <div className={`${styles.journeyMap} ${videoVisible ? styles.journeyMapHidden : ""}`} aria-hidden="true">
-        <SupplyMapHero key={mapCycle} visualOnly illuminated growing onMapReady={() => setMapReady(true)} forcePaused={!mapReady || motionPaused || videoVisible} />
+        <SupplyMapHero key={mapCycle} visualOnly illuminated growing onMapReady={markMapReady} forcePaused={!mapReady || motionPaused || videoVisible} />
       </div>
       <div className={`${styles.journeyVideo} ${videoVisible ? styles.journeyVideoVisible : ""}`} aria-hidden="true">
         {videoEnabled ? <video

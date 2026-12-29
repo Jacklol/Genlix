@@ -61,12 +61,15 @@
 }
 
 .featuredMedia {
+  position: relative;
   grid-column: span 2;
   height: 100%;
   background-color: var(--hero-overlay);
-  background-image: var(--featured-image);
-  background-position: center;
-  background-size: cover;
+}
+
+.featuredMedia img,
+.cardMedia img {
+  object-fit: cover;
 }
 
 .featuredPanel {
@@ -164,11 +167,9 @@
 }
 
 .cardMedia {
+  position: relative;
   height: 286px;
   background-color: var(--surface-muted);
-  background-image: var(--card-image);
-  background-position: center;
-  background-size: cover;
   transition: transform 220ms ease;
 }
 

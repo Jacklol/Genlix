@@ -276,13 +276,10 @@
   width: max(100%, 630px);
   aspect-ratio: 1;
   height: auto;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(3, minmax(0, 1fr));
   transform: translate(-50%, -50%);
   transition: scale 360ms ease;
 }
-.tiles img { width: 100%; height: 100%; object-fit: cover; }
+.tiles img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .mapLink:hover .tiles { scale: 1.045; }
 .pin { position: relative; display: grid; place-items: center; width: 44px; height: 44px; background: #0c4287; color: white; border: 2px solid white; box-shadow: 0 4px 20px #0a285680; border-radius: 50%; }
 .pin svg { width: 19px; height: 19px; }
@@ -347,7 +344,7 @@ ol.details li::before { content: "0" counter(detail); display: block; margin-bot
 .accordion details p { padding-inline: 1.2rem; }
 .story { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 2rem; align-items: center; }
 .story > strong { font-size: clamp(3.5rem, 10vw, 9rem); font-weight: 800; letter-spacing: -.08em; color: #174985; line-height: .9; }
-.range { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+.range { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .8rem; }
 .range a { display: grid; color: #0c345f; text-decoration: none; background: var(--card); }
 .range a span { padding: .7rem; font-weight: 750; }
 .range a:hover span { text-decoration: underline; }

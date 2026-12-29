@@ -1,13 +1,15 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { imageUrl } from "@/components/ResponsiveImage/media";
+import { useNearViewport } from "@/components/ResponsiveImage/useNearViewport";
 
 import homeStyles from "@/app/home.module.css";
 
 import styles from "./AboutPhilosophySection.module.css";
 
 const VIDEO_SRC = "https://russteel.su/assets/images/video/video_2026-02-05_09-26-31.mp4";
-const VIDEO_POSTER = "/assets/about/video_cover.png";
+const VIDEO_POSTER = imageUrl("/assets/about/video_cover.png", 800);
 
 const philosophyItems = [
   {
@@ -51,6 +53,7 @@ function updateTimeLabel(video: HTMLVideoElement, setTimeLabel: (value: string) 
 }
 
 export function AboutPhilosophySection() {
+  const { near, observe } = useNearViewport<HTMLDivElement>();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -107,13 +110,13 @@ export function AboutPhilosophySection() {
                 <p className={styles.videoPanelText}>{introText}</p>
               </div>
 
-              <div className={styles.videoStage}>
+              <div className={styles.videoStage} ref={observe}>
                 <video
                   ref={videoRef}
                   className={styles.video}
                   playsInline
-                  poster={VIDEO_POSTER}
-                  preload="metadata"
+                  poster={near ? VIDEO_POSTER : undefined}
+                  preload="none"
                   src={VIDEO_SRC}
                   onDurationChange={(event) => {
                     updateTimeLabel(event.currentTarget, setTimeLabel);

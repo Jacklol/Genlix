@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
 
 import { DeferredAdvantages, DeferredTestimonials } from "@/components/HomeDeferredSliders";
 import { Footer } from "@/components/Footer";
@@ -79,13 +79,12 @@ export default function Home({ searchParams }: HomeProps) {
                   className={styles.categoryCard}
                   href={category.href}
                 >
-                  <Image
+                  <ResponsiveImage
                     className={styles.categoryImage}
                     src={category.image}
                     alt=""
                     fill
-                    sizes="(max-width: 600px) 80vw, (max-width: 920px) 48vw, 25vw"
-                    loading="lazy"
+                    sizes="(max-width: 600px) 78vw, (max-width: 920px) 48vw, 25vw"
                   />
                   <span className={styles.categoryShade} />
                   <span className={styles.categoryLabel}>
