@@ -393,6 +393,7 @@
   }
 
   .filterSummary {
+    width: 100%;
     min-height: 44px;
     display: flex;
     align-items: center;
@@ -400,10 +401,11 @@
     gap: 12px;
     padding: 10px 12px;
     cursor: pointer;
-    list-style: none;
+    text-align: left;
   }
 
-  .filterSummary::-webkit-details-marker {
+  /* Match the loading state from the first paint, before React hydrates. */
+  .filterSummary[aria-expanded="false"] + .filterPanel {
     display: none;
   }
 
@@ -444,11 +446,11 @@
     transition: transform 160ms ease;
   }
 
-  .filterDisclosure[open] .filterSummary {
+  .filterSummary[aria-expanded="true"] {
     border-bottom: 1px solid rgba(5, 32, 76, 0.1);
   }
 
-  .filterDisclosure[open] .filterSummary svg {
+  .filterSummary[aria-expanded="true"] svg {
     transform: rotate(180deg);
   }
 
@@ -469,7 +471,7 @@
     outline-color: var(--catalog-filter-text, var(--paper));
   }
 
-  .darkFilters .filterDisclosure[open] .filterSummary {
+  .darkFilters .filterSummary[aria-expanded="true"] {
     border-bottom-color: var(--catalog-control-border, rgba(255, 255, 255, .2));
   }
 

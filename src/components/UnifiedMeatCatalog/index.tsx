@@ -6,7 +6,6 @@ import {
   useMemo,
   useRef,
   useState,
-  useSyncExternalStore,
   type FormEvent,
   type ReactNode,
 } from "react";
@@ -58,21 +57,6 @@ type UnifiedMeatCatalogProps = {
 
 function isDedicatedSpecies(species?: MeatSpecies): species is DedicatedSpecies {
   return species === "beef" || species === "lamb";
-}
-
-function subscribeToMobileViewport(callback: () => void) {
-  const media = window.matchMedia("(max-width: 600px)");
-
-  media.addEventListener("change", callback);
-  return () => media.removeEventListener("change", callback);
-}
-
-function getMobileViewportSnapshot() {
-  return window.matchMedia("(max-width: 600px)").matches;
-}
-
-function getServerMobileViewportSnapshot() {
-  return false;
 }
 
 function formatProductCount(count: number) {
@@ -159,13 +143,9 @@ export function UnifiedMeatCatalog({
     parseMeatCatalogFilters(query), products, speciesPage,
   ), [products, speciesPage]);
   const { filters: appliedFilters, draft: draftFilters, setDraft: setDraftFilters } = useCatalogFilters(parseFilters);
-  const isMobileViewport = useSyncExternalStore(
-    subscribeToMobileViewport,
-    getMobileViewportSnapshot,
-    getServerMobileViewportSnapshot,
-  );
-  const [disclosureOverride, setDisclosureOverride] = useState<boolean | null>(null);
-  const filtersOpen = isMobileViewport ? (disclosureOverride ?? false) : true;
+  const filterPanelId = `catalog-filters-${generatedId}`;
+  const filterToggle = useRef<HTMLButtonElement>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const availableProducts = useMemo(
     () =>
       speciesPage
@@ -280,8 +260,9 @@ export function UnifiedMeatCatalog({
       return;
     }
 
-    if (isMobileViewport) {
-      setDisclosureOverride(false);
+    if (mobileOpen) {
+      filterToggle.current?.focus({ preventScroll: true });
+      setMobileOpen(false);
     }
     window.history.replaceState(null, "",
       buildCatalogHref(
@@ -374,16 +355,15 @@ export function UnifiedMeatCatalog({
       >
         <div className={homeStyles.shell}>
           <CatalogFilterPresentation>
-          <details
-            className={styles.filterDisclosure}
-            onToggle={(event) => {
-              if (event.nativeEvent.isTrusted) {
-                setDisclosureOverride(event.currentTarget.open);
-              }
-            }}
-            open={filtersOpen}
-          >
-            <summary className={styles.filterSummary}>
+          <div className={styles.filterDisclosure}>
+            <button
+              type="button"
+              ref={filterToggle}
+              className={styles.filterSummary}
+              aria-expanded={mobileOpen}
+              aria-controls={filterPanelId}
+              onClick={() => setMobileOpen(open => !open)}
+            >
               <span>
                 <strong>Фильтры</strong>
                 <small>
@@ -395,9 +375,9 @@ export function UnifiedMeatCatalog({
               <svg aria-hidden="true" viewBox="0 0 16 16">
                 <path d="m3 6 5 5 5-5" />
               </svg>
-            </summary>
+            </button>
 
-            <form className={styles.filterPanel} onSubmit={applyFilters}>
+            <form id={filterPanelId} className={styles.filterPanel} onSubmit={applyFilters}>
               <CatalogFilterFields className={styles.filterFields}>
               <div className={styles.field}>
                 <CatalogCategorySelect activeCategory="meat" filters={draftFilters} options={categoryOptions} />
@@ -553,7 +533,7 @@ export function UnifiedMeatCatalog({
               ) : null}
 
             </form>
-          </details>
+          </div>
           </CatalogFilterPresentation>
         </div>
       </section>

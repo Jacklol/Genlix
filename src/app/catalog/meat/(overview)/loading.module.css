@@ -33,6 +33,6 @@
 }
 
 @media (max-width: 600px) {
-  .mobileFilter { display: block; height: 44px; border-radius: 8px; }
+  .mobileFilter { display: block; height: 46px; border-radius: 8px; }
   .desktopFilters { display: none; }
 }
